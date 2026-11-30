@@ -4,7 +4,7 @@ This folder documents the reliability check of the manual trace review (paper, S
 
 ## Design
 - Sample: 10 randomly drawn flagged cases for each accepted rule (R2a, R3, R6, R7b), 40 cases in total, drawn from the 20 flagged cases per rule that were read in the first reading.
-- Second reader: Claude (Anthropic), a large language model, run in a new session with no other context. It received only `reader2_input.txt`: the review protocol (three classes, rule definitions, notes on reading traces) and the traces of the 40 cases. It did not see the first reading. This is also stated in the paper's statement on the use of generative AI.
+- Second reader: a large language model (Claude, Anthropic) in a new session, given only `reader2_input.txt` (the review protocol and the traces of the 40 cases), without the first reading.
 - Classes: true signal / false alarm caused by the data / undetermined.
 
 ## Files
