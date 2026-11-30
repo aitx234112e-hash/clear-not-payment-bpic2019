@@ -1,0 +1,371 @@
+PHIẾU ĐỌC CHÉO – NGƯỜI ĐỌC THỨ HAI | Unnamed: 1
+Mục đích | Kiểm tra độc lập kết quả đọc tay các case bị luật đánh dấu trong bài "When a Clear Is Not a Payment" (BPI Challenge 2019). Bạn đọc từng case và tự xếp vào một trong ba lớp bên dưới.
+Cách làm | 1. Đọc kỹ định nghĩa ba lớp và định nghĩa luật ở trang này.
+2. Mở trang "Vet", tìm case theo mã (C01, C02, …) và đọc toàn bộ vết của case đó.
+3. Ở trang "Phieu doc", chọn kết quả trong ô màu vàng (danh sách thả xuống) và ghi ngắn lý do.
+4. Làm độc lập: không hỏi người đọc thứ nhất về các case trong lúc đọc, không xem kết quả của người đó.
+5. Phần bắt buộc là C01–C40. Phần C41–C50 (luật R1) là tùy chọn, làm nếu còn thời gian.
+BA LỚP KẾT QUẢ
+đúng | Mẫu sự kiện mà luật mô tả có thật trong vết (luật bắt đúng cái nó định bắt). Không cần đánh giá lý do kinh doanh, vì dữ liệu không có thông tin đó.
+báo nhầm do dữ liệu | Luật đánh dấu nhưng mẫu sự kiện không thật sự xảy ra, do cách dữ liệu được ghi (ví dụ: Clear Invoice là bù trừ chứng từ đảo chứ không phải trả tiền; dòng chỉ có các lần hủy; thời điểm chỉ ghi theo ngày).
+không xác định | Vết không đủ thông tin để kết luận một trong hai lớp trên.
+ĐỊNH NGHĨA LUẬT
+R2a – gỡ khóa đúng lúc | Dấu hiệu: Remove Payment Block xảy ra trước Record Goods Receipt đầu tiên, hoặc xảy ra ở dòng không bao giờ nhận hàng.
+R3 – không đổi giá sau hóa đơn | Dấu hiệu: Change Price xảy ra sau Record Invoice Receipt đầu tiên.
+R6 – phân tách nhiệm vụ | Dấu hiệu: cùng một người dùng thật tạo dòng (Create Purchase Order Item) và ghi nhận hàng (Record Goods Receipt). Người dùng thật là tài khoản không phải batch_xx và không phải NONE.
+R7b – không đặt hàng sau khi đã có hóa đơn | Dấu hiệu: ngày nhà cung cấp lập hóa đơn (Vendor creates invoice) sớm hơn ngày tạo dòng (so theo ngày).
+R1 – không trả tiền trước khi nhận hàng (tùy chọn) | Dấu hiệu: có một lần thanh toán (Clear Invoice loại thanh toán) trong khi chưa có lần nhận hàng nào không bị hủy.
+LƯU Ý KHI ĐỌC VẾT
+Cột "Loai clear" | Chỉ có ở dòng Clear Invoice: thanh_toan = trả tiền; bu_tru_huy = bù trừ chứng từ đảo khi hóa đơn bị hủy (không có tiền chi ra). Phân loại theo quy tắc trong bài: Clear Invoice gần nhất trong vòng 60 phút sau Cancel Invoice Receipt là bù trừ.
+Sự kiện theo ngày | Vendor creates invoice và Vendor creates debit memo chỉ có ngày, luôn ghi 23:59. So các sự kiện này theo ngày, không theo giờ.
+Tài khoản | batch_xx là tài khoản chạy tự động; NONE là sự kiện phía nhà cung cấp; user_002 là tài khoản chạy thanh toán hằng tuần.
+VÍ DỤ CÁCH GHI
+Ví dụ (không phải case thật) | Kết quả: đúng. Ghi chú: "Change Price lúc 10:05 ngày 12/3, sau Record Invoice Receipt lúc 09:40 cùng ngày."
+
+=== DANH SÁCH CASE (C01–C40) ===
+Mã,Luật,Case ID
+C01,R7b,4507033835_00010
+C02,R6,4508070833_00010
+C03,R2a,4507015961_00250
+C04,R3,4507012662_00010
+C05,R3,4507014295_00100
+C06,R7b,4507003299_00140
+C07,R7b,4507010300_00410
+C08,R6,4507023687_00200
+C09,R3,4508065134_00020
+C10,R3,4507005232_00090
+C11,R2a,4507020977_00060
+C12,R3,4507000804_00020
+C13,R3,4507022858_00080
+C14,R7b,4508070089_00290
+C15,R6,4507027336_00010
+C16,R2a,4507017560_00020
+C17,R2a,4507019327_00120
+C18,R7b,4507021407_00330
+C19,R3,4507001246_00010
+C20,R7b,4508049619_00070
+C21,R6,4507003299_00180
+C22,R3,4507004659_00020
+C23,R6,4507032205_00060
+C24,R7b,4507021608_00010
+C25,R2a,4507017560_00010
+C26,R6,4507017938_00010
+C27,R2a,4507000611_00010
+C28,R7b,4507021407_00060
+C29,R6,4507010379_00260
+C30,R2a,4507008506_00020
+C31,R7b,4507021930_00240
+C32,R3,4507002130_00010
+C33,R2a,4507015785_00120
+C34,R6,4507021759_00020
+C35,R6,4508046298_00010
+C36,R7b,4507007646_00070
+C37,R3,4507013270_00010
+C38,R6,4507005347_00020
+C39,R2a,4507006177_00010
+C40,R2a,4507038928_00010
+
+=== VẾT (sheet Vet) ===
+Mã,Luật,Case ID,Thời điểm,Hoạt động,Loại clear,Người thực hiện
+C01,R7b,4507033835_00010,2018-05-30 21:59:00,Vendor creates invoice,,NONE
+C01,R7b,4507033835_00010,2018-06-04 09:54:00,Create Purchase Order Item,,user_322
+C01,R7b,4507033835_00010,2018-06-05 05:54:00,Record Goods Receipt,,user_094
+C01,R7b,4507033835_00010,2018-06-21 07:51:00,Record Invoice Receipt,,user_019
+C01,R7b,4507033835_00010,2018-08-09 12:28:00,Clear Invoice,thanh_toan,user_002
+C02,R6,4508070833_00010,2018-11-26 23:00:00,Create Purchase Requisition Item,,user_441
+C02,R6,4508070833_00010,2018-11-27 14:18:00,Create Purchase Order Item,,user_148
+C02,R6,4508070833_00010,2018-12-07 11:05:00,Record Goods Receipt,,user_148
+C02,R6,4508070833_00010,2018-12-07 11:05:00,Change Quantity,,user_148
+C02,R6,4508070833_00010,2018-12-10 22:59:00,Vendor creates invoice,,NONE
+C02,R6,4508070833_00010,2018-12-19 12:48:00,Record Invoice Receipt,,user_019
+C03,R2a,4507015961_00250,2018-03-13 11:04:00,Create Purchase Order Item,,user_075
+C03,R2a,4507015961_00250,2018-03-26 21:59:00,Vendor creates invoice,,NONE
+C03,R2a,4507015961_00250,2018-03-27 10:15:00,Record Invoice Receipt,,user_020
+C03,R2a,4507015961_00250,2018-03-27 15:17:00,Remove Payment Block,,user_006
+C03,R2a,4507015961_00250,2018-03-28 07:38:00,Record Goods Receipt,,user_107
+C03,R2a,4507015961_00250,2018-07-05 12:10:00,Clear Invoice,thanh_toan,user_002
+C04,R3,4507012662_00010,2018-02-27 11:00:00,Create Purchase Order Item,,user_169
+C04,R3,4507012662_00010,2018-03-09 10:38:00,Record Goods Receipt,,user_207
+C04,R3,4507012662_00010,2018-03-30 21:59:00,Vendor creates invoice,,NONE
+C04,R3,4507012662_00010,2018-04-06 11:24:00,Record Invoice Receipt,,user_006
+C04,R3,4507012662_00010,2018-04-23 12:02:00,Change Price,,user_037
+C04,R3,4507012662_00010,2018-04-23 12:02:00,Remove Payment Block,,batch_00
+C04,R3,4507012662_00010,2018-05-24 11:32:00,Clear Invoice,thanh_toan,user_002
+C05,R3,4507014295_00100,2018-03-06 08:55:00,Create Purchase Order Item,,user_057
+C05,R3,4507014295_00100,2018-03-19 13:21:00,Change Quantity,,user_033
+C05,R3,4507014295_00100,2018-03-19 13:47:00,Record Goods Receipt,,user_034
+C05,R3,4507014295_00100,2018-03-19 22:59:00,Vendor creates invoice,,NONE
+C05,R3,4507014295_00100,2018-03-21 10:29:00,Record Invoice Receipt,,user_019
+C05,R3,4507014295_00100,2018-03-29 10:17:00,Change Price,,user_037
+C05,R3,4507014295_00100,2018-06-28 12:03:00,Clear Invoice,thanh_toan,user_002
+C06,R7b,4507003299_00140,2018-06-30 21:59:00,Vendor creates invoice,,NONE
+C06,R7b,4507003299_00140,2018-07-10 11:40:00,Create Purchase Order Item,,user_194
+C06,R7b,4507003299_00140,2018-07-11 14:08:00,Record Invoice Receipt,,user_013
+C06,R7b,4507003299_00140,2018-07-11 15:02:00,Record Goods Receipt,,user_194
+C06,R7b,4507003299_00140,2018-08-23 15:28:00,Remove Payment Block,,user_015
+C06,R7b,4507003299_00140,2018-08-24 11:21:00,Clear Invoice,thanh_toan,user_002
+C07,R7b,4507010300_00410,2018-02-01 22:59:00,Vendor creates invoice,,NONE
+C07,R7b,4507010300_00410,2018-02-16 07:53:00,Create Purchase Order Item,,user_134
+C07,R7b,4507010300_00410,2018-02-20 13:00:00,Record Goods Receipt,,batch_02
+C07,R7b,4507010300_00410,2018-03-12 13:52:00,Record Invoice Receipt,,user_004
+C07,R7b,4507010300_00410,2018-03-29 13:09:00,Clear Invoice,thanh_toan,user_002
+C08,R6,4507023687_00200,2018-04-17 16:38:00,Change Approval for Purchase Order,,user_243
+C08,R6,4507023687_00200,2018-04-27 21:59:00,Vendor creates invoice,,NONE
+C08,R6,4507023687_00200,2018-04-30 08:44:00,Release Purchase Order,,user_064
+C08,R6,4507023687_00200,2018-04-30 09:26:00,Change Approval for Purchase Order,,user_243
+C08,R6,4507023687_00200,2018-05-15 14:17:00,Create Purchase Order Item,,user_064
+C08,R6,4507023687_00200,2018-05-15 14:18:00,Record Goods Receipt,,user_064
+C08,R6,4507023687_00200,2018-05-17 10:33:00,Record Invoice Receipt,,user_019
+C08,R6,4507023687_00200,2018-06-28 12:04:00,Clear Invoice,thanh_toan,user_002
+C09,R3,4508065134_00020,2018-10-30 23:00:00,Create Purchase Requisition Item,,user_374
+C09,R3,4508065134_00020,2018-10-31 08:16:00,Create Purchase Order Item,,user_092
+C09,R3,4508065134_00020,2018-11-15 11:09:00,Record Goods Receipt,,user_049
+C09,R3,4508065134_00020,2018-11-15 11:10:00,Record Goods Receipt,,user_049
+C09,R3,4508065134_00020,2018-11-19 22:59:00,Vendor creates debit memo,,NONE
+C09,R3,4508065134_00020,2018-11-19 22:59:00,Vendor creates invoice,,NONE
+C09,R3,4508065134_00020,2018-11-22 13:29:00,Record Invoice Receipt,,user_019
+C09,R3,4508065134_00020,2018-11-27 13:04:00,Change Price,,user_045
+C09,R3,4508065134_00020,2018-11-28 01:20:00,Remove Payment Block,,batch_02
+C09,R3,4508065134_00020,2018-12-04 15:06:00,Cancel Invoice Receipt,,user_019
+C09,R3,4508065134_00020,2018-12-04 15:07:00,Clear Invoice,bu_tru_huy,user_019
+C09,R3,4508065134_00020,2019-01-08 15:05:00,Record Invoice Receipt,,user_013
+C09,R3,4508065134_00020,2019-01-10 14:43:00,Clear Invoice,thanh_toan,user_002
+C10,R3,4507005232_00090,2018-01-25 07:51:00,Create Purchase Order Item,,user_040
+C10,R3,4507005232_00090,2018-01-25 22:59:00,Vendor creates invoice,,NONE
+C10,R3,4507005232_00090,2018-01-29 06:25:00,Record Goods Receipt,,user_029
+C10,R3,4507005232_00090,2018-02-07 16:36:00,Record Invoice Receipt,,batch_00
+C10,R3,4507005232_00090,2018-02-08 12:21:00,Change Price,,user_071
+C10,R3,4507005232_00090,2018-02-08 12:21:00,Remove Payment Block,,batch_00
+C10,R3,4507005232_00090,2018-03-15 13:13:00,Clear Invoice,thanh_toan,user_005
+C11,R2a,4507020977_00060,2018-04-05 10:14:00,Create Purchase Order Item,,user_075
+C11,R2a,4507020977_00060,2018-05-14 21:59:00,Vendor creates invoice,,NONE
+C11,R2a,4507020977_00060,2018-05-16 10:17:00,Record Invoice Receipt,,user_020
+C11,R2a,4507020977_00060,2018-05-23 13:22:00,Remove Payment Block,,user_006
+C11,R2a,4507020977_00060,2018-05-28 14:23:00,Change Delivery Indicator,,user_075
+C11,R2a,4507020977_00060,2018-06-21 21:59:00,Vendor creates debit memo,,NONE
+C11,R2a,4507020977_00060,2018-06-22 09:37:00,Cancel Invoice Receipt,,user_001
+C11,R2a,4507020977_00060,2018-09-06 12:06:00,Clear Invoice,thanh_toan,user_002
+C11,R2a,4507020977_00060,2018-10-04 14:48:00,Clear Invoice,thanh_toan,user_002
+C12,R3,4507000804_00020,2018-01-03 19:19:00,Create Purchase Order Item,,user_075
+C12,R3,4507000804_00020,2018-01-17 06:19:00,Record Goods Receipt,,user_107
+C12,R3,4507000804_00020,2018-01-17 22:59:00,Vendor creates invoice,,NONE
+C12,R3,4507000804_00020,2018-01-18 12:53:00,Record Invoice Receipt,,user_018
+C12,R3,4507000804_00020,2018-03-02 14:17:00,Change Price,,user_039
+C12,R3,4507000804_00020,2018-05-09 12:09:00,Clear Invoice,thanh_toan,user_002
+C13,R3,4507022858_00080,2018-04-13 08:16:00,Create Purchase Order Item,,user_057
+C13,R3,4507022858_00080,2018-04-30 21:59:00,Vendor creates invoice,,NONE
+C13,R3,4507022858_00080,2018-05-02 11:53:00,Record Invoice Receipt,,user_020
+C13,R3,4507022858_00080,2018-05-03 14:43:00,Record Goods Receipt,,user_058
+C13,R3,4507022858_00080,2018-06-28 07:48:00,Change Price,,user_037
+C13,R3,4507022858_00080,2018-06-28 07:48:00,Remove Payment Block,,batch_00
+C13,R3,4507022858_00080,2018-08-09 12:28:00,Clear Invoice,thanh_toan,user_002
+C14,R7b,4508070089_00290,2018-11-20 22:59:00,Vendor creates invoice,,NONE
+C14,R7b,4508070089_00290,2018-11-23 08:04:00,Create Purchase Order Item,,user_134
+C14,R7b,4508070089_00290,2018-12-03 12:30:00,Record Goods Receipt,,batch_02
+C14,R7b,4508070089_00290,2018-12-06 05:09:00,Record Invoice Receipt,,user_001
+C14,R7b,4508070089_00290,2019-01-04 22:59:00,Clear Invoice,thanh_toan,NONE
+C15,R6,4507027336_00010,2018-05-04 08:33:00,Create Purchase Order Item,,user_193
+C15,R6,4507027336_00010,2018-06-20 14:12:00,Record Goods Receipt,,user_193
+C15,R6,4507027336_00010,2018-06-30 21:59:00,Vendor creates invoice,,NONE
+C15,R6,4507027336_00010,2018-07-04 07:18:00,Record Invoice Receipt,,user_012
+C15,R6,4507027336_00010,2018-09-28 08:29:00,Clear Invoice,thanh_toan,user_002
+C16,R2a,4507017560_00020,2018-03-20 08:12:00,Create Purchase Order Item,,user_225
+C16,R2a,4507017560_00020,2018-03-30 21:59:00,Vendor creates invoice,,NONE
+C16,R2a,4507017560_00020,2018-04-27 15:06:00,Record Invoice Receipt,,user_012
+C16,R2a,4507017560_00020,2018-05-11 06:13:00,Change Quantity,,user_366
+C16,R2a,4507017560_00020,2018-05-17 14:53:00,Change Price,,user_081
+C16,R2a,4507017560_00020,2018-06-05 11:09:00,Remove Payment Block,,user_112
+C16,R2a,4507017560_00020,2018-06-07 11:12:00,Clear Invoice,thanh_toan,user_002
+C16,R2a,4507017560_00020,2018-10-29 01:26:00,Cancel Invoice Receipt,,batch_01
+C16,R2a,4507017560_00020,2018-11-16 10:13:00,Record Goods Receipt,,user_366
+C17,R2a,4507019327_00120,2018-03-27 12:56:00,Create Purchase Order Item,,user_045
+C17,R2a,4507019327_00120,2018-04-18 14:38:00,Cancel Goods Receipt,,user_371
+C17,R2a,4507019327_00120,2018-04-24 14:26:00,Change Quantity,,user_045
+C17,R2a,4507019327_00120,2018-06-20 21:59:00,Vendor creates debit memo,,NONE
+C17,R2a,4507019327_00120,2018-08-03 15:05:00,Cancel Invoice Receipt,,user_013
+C17,R2a,4507019327_00120,2018-10-04 14:52:00,Remove Payment Block,,user_015
+C17,R2a,4507019327_00120,2018-10-26 09:02:00,Clear Invoice,thanh_toan,user_005
+C18,R7b,4507021407_00330,2018-03-02 22:59:00,Vendor creates invoice,,NONE
+C18,R7b,4507021407_00330,2018-04-09 06:35:00,Create Purchase Order Item,,user_134
+C18,R7b,4507021407_00330,2018-04-11 09:30:00,Record Goods Receipt,,batch_02
+C18,R7b,4507021407_00330,2018-04-13 09:08:00,Record Invoice Receipt,,user_013
+C18,R7b,4507021407_00330,2018-05-29 09:53:00,Remove Payment Block,,user_006
+C18,R7b,4507021407_00330,2018-05-31 10:33:00,Clear Invoice,thanh_toan,user_002
+C19,R3,4507001246_00010,2018-01-04 23:00:00,Create Purchase Requisition Item,,user_154
+C19,R3,4507001246_00010,2018-01-05 12:48:00,Create Purchase Order Item,,user_142
+C19,R3,4507001246_00010,2018-02-08 22:59:00,Vendor creates invoice,,NONE
+C19,R3,4507001246_00010,2018-02-09 10:05:00,Record Goods Receipt,,user_080
+C19,R3,4507001246_00010,2018-02-09 10:37:00,Record Goods Receipt,,user_080
+C19,R3,4507001246_00010,2018-02-09 22:59:00,Vendor creates invoice,,NONE
+C19,R3,4507001246_00010,2018-02-12 13:39:00,Record Goods Receipt,,user_080
+C19,R3,4507001246_00010,2018-02-13 14:19:00,Record Invoice Receipt,,user_001
+C19,R3,4507001246_00010,2018-02-14 10:06:00,Record Invoice Receipt,,user_018
+C19,R3,4507001246_00010,2018-02-21 14:54:00,Change Price,,user_081
+C19,R3,4507001246_00010,2018-02-21 15:39:00,Remove Payment Block,,user_006
+C19,R3,4507001246_00010,2018-02-21 15:40:00,Remove Payment Block,,user_006
+C19,R3,4507001246_00010,2018-02-22 14:57:00,Record Invoice Receipt,,user_012
+C19,R3,4507001246_00010,2018-04-26 09:16:00,Clear Invoice,thanh_toan,user_002
+C20,R7b,4508049619_00070,2018-08-01 21:59:00,Vendor creates invoice,,NONE
+C20,R7b,4508049619_00070,2018-08-17 06:14:00,Create Purchase Order Item,,user_134
+C20,R7b,4508049619_00070,2018-08-20 13:45:00,Record Goods Receipt,,batch_02
+C20,R7b,4508049619_00070,2018-09-11 10:35:00,Record Invoice Receipt,,user_013
+C20,R7b,4508049619_00070,2018-09-28 08:27:00,Clear Invoice,thanh_toan,user_002
+C21,R6,4507003299_00180,2018-04-30 21:59:00,Vendor creates debit memo,,NONE
+C21,R6,4507003299_00180,2018-04-30 21:59:00,Vendor creates invoice,,NONE
+C21,R6,4507003299_00180,2018-07-11 15:08:00,Record Goods Receipt,,user_194
+C21,R6,4507003299_00180,2018-07-11 15:08:00,Create Purchase Order Item,,user_194
+C21,R6,4507003299_00180,2018-07-11 15:51:00,Record Invoice Receipt,,user_015
+C21,R6,4507003299_00180,2018-07-25 15:48:00,Cancel Invoice Receipt,,user_015
+C21,R6,4507003299_00180,2018-07-25 15:49:00,Clear Invoice,bu_tru_huy,user_015
+C21,R6,4507003299_00180,2018-07-25 15:58:00,Record Invoice Receipt,,user_015
+C21,R6,4507003299_00180,2018-07-26 07:52:00,Remove Payment Block,,user_196
+C21,R6,4507003299_00180,2018-08-02 14:06:00,Clear Invoice,thanh_toan,user_002
+C22,R3,4507004659_00020,2018-01-23 08:08:00,Create Purchase Order Item,,user_070
+C22,R3,4507004659_00020,2018-02-26 22:59:00,Vendor creates debit memo,,NONE
+C22,R3,4507004659_00020,2018-02-26 22:59:00,Vendor creates invoice,,NONE
+C22,R3,4507004659_00020,2018-02-28 08:13:00,Record Goods Receipt,,user_029
+C22,R3,4507004659_00020,2018-03-16 11:49:00,Record Invoice Receipt,,user_007
+C22,R3,4507004659_00020,2018-03-16 13:06:00,Change Price,,user_071
+C22,R3,4507004659_00020,2018-03-26 10:44:00,Cancel Invoice Receipt,,user_006
+C22,R3,4507004659_00020,2018-03-26 10:45:00,Clear Invoice,bu_tru_huy,user_006
+C22,R3,4507004659_00020,2018-03-26 10:58:00,Record Invoice Receipt,,user_006
+C22,R3,4507004659_00020,2018-03-26 14:38:00,Remove Payment Block,,user_006
+C22,R3,4507004659_00020,2018-05-30 15:48:00,Remove Payment Block,,user_006
+C22,R3,4507004659_00020,2018-05-31 10:33:00,Clear Invoice,thanh_toan,user_002
+C23,R6,4507032205_00060,2018-05-29 06:18:00,Create Purchase Order Item,,user_208
+C23,R6,4507032205_00060,2018-06-11 08:17:00,Record Goods Receipt,,user_208
+C24,R7b,4507021608_00010,2018-02-05 22:59:00,Vendor creates invoice,,NONE
+C24,R7b,4507021608_00010,2018-04-09 13:02:00,Create Purchase Order Item,,user_280
+C24,R7b,4507021608_00010,2018-05-03 07:58:00,Record Invoice Receipt,,user_012
+C24,R7b,4507021608_00010,2018-05-03 12:48:00,Record Goods Receipt,,user_053
+C24,R7b,4507021608_00010,2018-05-04 00:22:00,Remove Payment Block,,batch_02
+C24,R7b,4507021608_00010,2018-05-09 12:10:00,Clear Invoice,thanh_toan,user_002
+C25,R2a,4507017560_00010,2018-03-20 08:12:00,Create Purchase Order Item,,user_225
+C25,R2a,4507017560_00010,2018-03-30 21:59:00,Vendor creates invoice,,NONE
+C25,R2a,4507017560_00010,2018-04-27 15:06:00,Record Invoice Receipt,,user_012
+C25,R2a,4507017560_00010,2018-05-11 06:13:00,Change Quantity,,user_366
+C25,R2a,4507017560_00010,2018-05-11 06:13:00,Change Delivery Indicator,,user_366
+C25,R2a,4507017560_00010,2018-05-17 14:53:00,Change Price,,user_081
+C25,R2a,4507017560_00010,2018-06-05 11:09:00,Remove Payment Block,,user_112
+C25,R2a,4507017560_00010,2018-06-07 11:12:00,Clear Invoice,thanh_toan,user_002
+C25,R2a,4507017560_00010,2018-11-16 10:13:00,Record Goods Receipt,,user_366
+C26,R6,4507017938_00010,2018-03-21 09:32:00,Create Purchase Order Item,,user_138
+C26,R6,4507017938_00010,2018-03-26 21:59:00,Vendor creates invoice,,NONE
+C26,R6,4507017938_00010,2018-03-29 11:51:00,Record Goods Receipt,,user_138
+C26,R6,4507017938_00010,2018-04-13 10:43:00,Record Invoice Receipt,,user_012
+C26,R6,4507017938_00010,2018-04-16 07:06:00,Change Price,,user_138
+C26,R6,4507017938_00010,2018-04-16 14:28:00,Remove Payment Block,,user_006
+C26,R6,4507017938_00010,2018-05-09 12:11:00,Clear Invoice,thanh_toan,user_002
+C27,R2a,4507000611_00010,2018-01-03 10:25:00,Create Purchase Order Item,,user_141
+C27,R2a,4507000611_00010,2018-02-08 22:59:00,Vendor creates invoice,,NONE
+C27,R2a,4507000611_00010,2018-02-09 12:27:00,Record Invoice Receipt,,user_012
+C27,R2a,4507000611_00010,2018-02-14 16:04:00,Remove Payment Block,,user_006
+C27,R2a,4507000611_00010,2018-02-15 12:30:00,Record Goods Receipt,,user_044
+C27,R2a,4507000611_00010,2018-02-19 22:59:00,Vendor creates invoice,,NONE
+C27,R2a,4507000611_00010,2018-02-22 15:01:00,Record Invoice Receipt,,user_008
+C27,R2a,4507000611_00010,2018-03-06 15:57:00,Remove Payment Block,,user_006
+C27,R2a,4507000611_00010,2018-04-26 09:11:00,Clear Invoice,thanh_toan,user_002
+C27,R2a,4507000611_00010,2018-04-26 09:13:00,Clear Invoice,thanh_toan,user_002
+C27,R2a,4507000611_00010,2018-12-20 13:19:00,Cancel Invoice Receipt,,user_073
+C28,R7b,4507021407_00060,2018-03-02 22:59:00,Vendor creates invoice,,NONE
+C28,R7b,4507021407_00060,2018-04-09 06:35:00,Create Purchase Order Item,,user_134
+C28,R7b,4507021407_00060,2018-04-11 09:30:00,Record Goods Receipt,,batch_02
+C28,R7b,4507021407_00060,2018-04-13 09:08:00,Record Invoice Receipt,,user_013
+C28,R7b,4507021407_00060,2018-05-29 09:53:00,Remove Payment Block,,user_006
+C28,R7b,4507021407_00060,2018-05-31 10:33:00,Clear Invoice,thanh_toan,user_002
+C29,R6,4507010379_00260,2018-02-16 10:27:00,Create Purchase Order Item,,user_136
+C29,R6,4507010379_00260,2018-02-26 13:45:00,Change Price,,user_071
+C29,R6,4507010379_00260,2018-02-27 11:52:00,Change Quantity,,user_136
+C29,R6,4507010379_00260,2018-03-06 09:34:00,Change Price,,user_136
+C29,R6,4507010379_00260,2018-03-07 13:34:00,Change Price,,user_071
+C29,R6,4507010379_00260,2018-04-13 21:59:00,Vendor creates invoice,,NONE
+C29,R6,4507010379_00260,2018-04-16 21:59:00,Vendor creates invoice,,NONE
+C29,R6,4507010379_00260,2018-04-23 06:56:00,Record Goods Receipt,,user_136
+C29,R6,4507010379_00260,2018-04-26 07:57:00,Change Quantity,,user_136
+C29,R6,4507010379_00260,2018-04-26 07:57:00,Change Delivery Indicator,,user_136
+C29,R6,4507010379_00260,2018-04-26 07:58:00,Record Goods Receipt,,user_136
+C29,R6,4507010379_00260,2018-05-03 13:26:00,Record Invoice Receipt,,user_001
+C29,R6,4507010379_00260,2018-05-04 08:12:00,Record Invoice Receipt,,user_019
+C29,R6,4507010379_00260,2018-05-24 11:34:00,Clear Invoice,thanh_toan,user_002
+C30,R2a,4507008506_00020,2018-02-08 15:49:00,Create Purchase Order Item,,user_060
+C30,R2a,4507008506_00020,2018-02-14 22:59:00,Vendor creates invoice,,NONE
+C30,R2a,4507008506_00020,2018-02-15 09:59:00,Record Invoice Receipt,,user_012
+C30,R2a,4507008506_00020,2018-02-17 04:52:00,Remove Payment Block,,user_006
+C30,R2a,4507008506_00020,2018-02-19 17:11:00,Record Goods Receipt,,user_031
+C30,R2a,4507008506_00020,2018-03-29 13:08:00,Clear Invoice,thanh_toan,user_002
+C31,R7b,4507021930_00240,2018-04-11 12:55:00,Change Approval for Purchase Order,,user_317
+C31,R7b,4507021930_00240,2018-05-03 12:16:00,Change Approval for Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-03 16:48:00,Release Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-04 13:01:00,Change Approval for Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-08 16:11:00,Release Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-09 10:15:00,Change Approval for Purchase Order,,user_317
+C31,R7b,4507021930_00240,2018-05-10 14:38:00,Change Approval for Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-10 15:25:00,Release Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-15 08:16:00,Change Approval for Purchase Order,,user_317
+C31,R7b,4507021930_00240,2018-05-15 15:36:00,Change Approval for Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-15 16:02:00,Release Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-05-16 07:20:00,Change Approval for Purchase Order,,user_317
+C31,R7b,4507021930_00240,2018-05-31 21:59:00,Vendor creates invoice,,NONE
+C31,R7b,4507021930_00240,2018-06-01 12:25:00,Create Purchase Order Item,,user_084
+C31,R7b,4507021930_00240,2018-06-04 08:19:00,Record Goods Receipt,,batch_03
+C31,R7b,4507021930_00240,2018-06-07 05:24:00,Record Invoice Receipt,,user_001
+C31,R7b,4507021930_00240,2018-06-20 15:31:00,Change Approval for Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-06-20 16:06:00,Release Purchase Order,,user_084
+C31,R7b,4507021930_00240,2018-06-22 10:01:00,Change Approval for Purchase Order,,user_317
+C31,R7b,4507021930_00240,2018-07-26 16:06:00,Clear Invoice,thanh_toan,user_002
+C32,R3,4507002130_00010,2018-01-09 23:00:00,Create Purchase Requisition Item,,batch_08
+C32,R3,4507002130_00010,2018-01-10 13:55:00,Create Purchase Order Item,,user_142
+C32,R3,4507002130_00010,2018-02-02 22:59:00,Vendor creates invoice,,NONE
+C32,R3,4507002130_00010,2018-02-09 14:34:00,Record Invoice Receipt,,batch_00
+C32,R3,4507002130_00010,2018-02-13 10:29:00,Change Price,,user_081
+C32,R3,4507002130_00010,2018-02-14 07:42:00,Record Goods Receipt,,user_080
+C32,R3,4507002130_00010,2018-02-14 15:31:00,Remove Payment Block,,user_006
+C32,R3,4507002130_00010,2018-05-09 12:10:00,Clear Invoice,thanh_toan,user_002
+C33,R2a,4507015785_00120,2018-03-12 16:19:00,Create Purchase Order Item,,user_075
+C33,R2a,4507015785_00120,2018-03-26 21:59:00,Vendor creates invoice,,NONE
+C33,R2a,4507015785_00120,2018-03-27 10:42:00,Record Invoice Receipt,,user_020
+C33,R2a,4507015785_00120,2018-03-27 15:17:00,Remove Payment Block,,user_006
+C33,R2a,4507015785_00120,2018-03-28 06:25:00,Record Goods Receipt,,user_107
+C33,R2a,4507015785_00120,2018-07-05 12:10:00,Clear Invoice,thanh_toan,user_002
+C34,R6,4507021759_00020,2018-05-09 14:45:00,Record Goods Receipt,,user_103
+C34,R6,4507021759_00020,2018-05-09 14:45:00,Create Purchase Order Item,,user_103
+C34,R6,4507021759_00020,2018-05-22 21:59:00,Vendor creates invoice,,NONE
+C34,R6,4507021759_00020,2018-05-25 11:37:00,Record Invoice Receipt,,user_020
+C34,R6,4507021759_00020,2018-07-26 16:07:00,Clear Invoice,thanh_toan,user_002
+C35,R6,4508046298_00010,2018-07-29 21:59:00,Vendor creates invoice,,NONE
+C35,R6,4508046298_00010,2018-07-30 14:48:00,Create Purchase Order Item,,user_194
+C35,R6,4508046298_00010,2018-07-30 14:49:00,Record Goods Receipt,,user_194
+C35,R6,4508046298_00010,2018-08-01 07:31:00,Record Invoice Receipt,,user_020
+C35,R6,4508046298_00010,2018-08-30 13:41:00,Clear Invoice,thanh_toan,user_002
+C36,R7b,4507007646_00070,2018-01-31 22:59:00,Vendor creates invoice,,NONE
+C36,R7b,4507007646_00070,2018-02-05 11:09:00,Create Purchase Order Item,,user_075
+C36,R7b,4507007646_00070,2018-02-13 12:34:00,Record Goods Receipt,,user_107
+C36,R7b,4507007646_00070,2018-02-16 08:53:00,Record Invoice Receipt,,user_004
+C36,R7b,4507007646_00070,2018-03-29 13:07:00,Clear Invoice,thanh_toan,user_002
+C37,R3,4507013270_00010,2018-03-01 11:54:00,Create Purchase Order Item,,user_059
+C37,R3,4507013270_00010,2018-03-13 22:59:00,Vendor creates invoice,,NONE
+C37,R3,4507013270_00010,2018-03-23 12:29:00,Record Goods Receipt,,user_031
+C37,R3,4507013270_00010,2018-05-04 13:45:00,Record Invoice Receipt,,user_001
+C37,R3,4507013270_00010,2018-05-07 07:42:00,Change Price,,user_115
+C37,R3,4507013270_00010,2018-05-07 07:42:00,Remove Payment Block,,batch_00
+C37,R3,4507013270_00010,2018-05-24 11:34:00,Clear Invoice,thanh_toan,user_002
+C38,R6,4507005347_00020,2018-03-13 22:59:00,Vendor creates invoice,,NONE
+C38,R6,4507005347_00020,2018-06-06 14:53:00,Record Goods Receipt,,user_091
+C38,R6,4507005347_00020,2018-06-06 14:53:00,Create Purchase Order Item,,user_091
+C38,R6,4507005347_00020,2018-09-12 13:31:00,Record Invoice Receipt,,user_004
+C38,R6,4507005347_00020,2018-09-14 11:16:00,Clear Invoice,thanh_toan,user_002
+C39,R2a,4507006177_00010,2018-01-30 08:03:00,Create Purchase Order Item,,batch_04
+C39,R2a,4507006177_00010,2018-02-14 22:59:00,Vendor creates invoice,,NONE
+C39,R2a,4507006177_00010,2018-02-15 09:59:00,Record Invoice Receipt,,user_012
+C39,R2a,4507006177_00010,2018-02-17 04:52:00,Remove Payment Block,,user_006
+C39,R2a,4507006177_00010,2018-02-19 17:10:00,Record Goods Receipt,,user_031
+C39,R2a,4507006177_00010,2018-03-29 13:08:00,Clear Invoice,thanh_toan,user_002
+C40,R2a,4507038928_00010,2018-06-25 12:47:00,Create Purchase Order Item,,user_066
+C40,R2a,4507038928_00010,2018-07-04 13:52:00,Change Price,,user_066
+C40,R2a,4507038928_00010,2018-07-04 13:52:00,Change Quantity,,user_066
+C40,R2a,4507038928_00010,2018-07-16 21:59:00,Vendor creates invoice,,NONE
+C40,R2a,4507038928_00010,2018-07-17 08:16:00,Record Invoice Receipt,,user_019
+C40,R2a,4507038928_00010,2018-07-26 15:52:00,Remove Payment Block,,user_023
+C40,R2a,4507038928_00010,2018-07-31 07:51:00,Record Goods Receipt,,user_104
+C40,R2a,4507038928_00010,2018-09-05 07:48:00,Record Invoice Receipt,,user_019
+C40,R2a,4507038928_00010,2018-09-28 08:27:00,Clear Invoice,thanh_toan,user_002

@@ -1,7 +1,5 @@
 # When a Clear Is Not a Payment
 
-Code, results and study protocol for the paper *When a Clear Is Not a Payment: A Mixed-Methods Analysis of Control Deviations and Payment Time in an SAP Purchase-to-Pay Event Log* (X.-A. Tran, P. Nguyen; University of Economics and Law, VNU-HCM).
-
 The analyses cover the three research questions of the paper: conformance with a normative model (RQ1), rule validation by manual trace review (RQ2) and payment time (RQ3). Folder names are in English; script names, code comments and printed output are in Vietnamese, and the table below explains what each script does.
 
 ## Repository layout
@@ -11,6 +9,7 @@ The analyses cover the three research questions of the paper: conformance with a
 | `src/` | Analysis scripts, run in the order given below. `cau_hinh.py` holds the default log path. |
 | `data/` | Place the event log here (not included). |
 | `results/` | Output of each step, one folder per step (`NN_name`, where `NN` is the step number). |
+| `cross_reading/` | Cross-reading of the manual trace review: 40 flagged cases classified by three readers, with the agreement scripts. |
 | `protocol/` | The rule acceptance criterion, as fixed on 18 October 2026 before the final samples were read, with the decision log. |
 | `process_exploration.ipynb`, `payment_time.ipynb` | Notebooks that reproduce the RQ1 and RQ3 tables and figures. |
 | `requirements.txt`, `requirements_used.txt` | Minimum library versions, and the exact versions used for the reported results (pip freeze). |
@@ -58,6 +57,8 @@ Step 2 also prints a status split based on a preliminary definition (completed 1
 ## Manual trace review
 
 The validation samples are drawn with seed 2026 and exclude cases read in earlier checks (`results/*/validation_samples`). The manual-reading file of the final validation is `results/07_rule_validation/validation_samples/kiem_chung_cuoi_nhan_xet.csv`: one row per case, with the rule (`luat`), the sample (`nhom`: flagged or unflagged), the class (`ket_qua`: `đúng` = true signal, `báo nhầm do dữ liệu` = false alarm caused by the data, `không xác định` = undetermined) and a note on the mechanism (`ghi_chu`). The acceptance criterion and its date are in `protocol/`.
+
+The reliability check of this reading (paper, Section 3.4) is in `cross_reading/`: a second reader classified 40 flagged cases (39 of 40 agree with the first reading, Cohen's kappa 0.66); a third reader, added later, classified every case as a true signal, including C17, a cancellation-only item the other two classified as a false alarm (all three agree on 38 of 40, Fleiss' kappa 0.32). See `cross_reading/README.md`.
 
 R5 was validated on a stratified sample of 37 cases over four strata; its manual-reading file is `results/05_r5_debit_memo/validation_samples/r5v22_theo_tang_nhan_xet.csv`.
 
