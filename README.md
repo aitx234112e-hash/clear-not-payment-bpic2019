@@ -10,6 +10,7 @@ The analyses cover the three research questions of the paper: conformance with a
 | `data/` | Place the event log here (not included). |
 | `results/` | Output of each step, one folder per step (`NN_name`, where `NN` is the step number). |
 | `cross_reading/` | Cross-reading of the manual trace review: 40 flagged cases classified by three readers, with the agreement scripts. |
+| `thesis_sq4/` | Thesis only, not used in the paper: early-warning models (SQ4), added after release `v1.0-submission-r1`. See `thesis_sq4/README.md`. |
 | `protocol/` | The rule acceptance criterion, as fixed on 18 October 2026 before the final samples were read, with the decision log. |
 | `process_exploration.ipynb`, `payment_time.ipynb` | Notebooks that reproduce the RQ1 and RQ3 tables and figures. |
 | `requirements.txt`, `requirements_used.txt` | Minimum library versions, and the exact versions used for the reported results (pip freeze). |
