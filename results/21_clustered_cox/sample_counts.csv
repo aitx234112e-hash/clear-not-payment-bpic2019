@@ -1,0 +1,11 @@
+quantity,items
+deleted_items,7280
+deleted_without_invoice_receipt,7265
+deleted_with_R2a_signal,4
+deleted_with_R3_signal,0
+deleted_with_lam_lai_signal,0
+deleted_with_R6_signal,2
+deleted_with_R7b_signal,0
+analysis_items,203607
+analysis_completed,163619
+analysis_censored,39988

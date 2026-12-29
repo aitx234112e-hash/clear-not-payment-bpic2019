@@ -1,0 +1,219 @@
+﻿place,quantity,printed,result_file,line_in_file,row,column,value_in_file,match
+"Paper §4.3, Pitfall 4; abstract; Table 4; letter R1C5","R3 with invoice status, HR",1.08,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,HR,1.08438714293562,yes
+"Paper §4.3, Pitfall 4; abstract; Table 4; letter R1C5","R3 with invoice status, lower limit",0.95,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,vendor_low,0.948437849789798,yes
+"Paper §4.3, Pitfall 4; abstract; Table 4; letter R1C5","R3 with invoice status, upper limit",1.24,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,vendor_high,1.23982343811426,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C5","R3, clock from first invoice receipt, HR",0.97,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,HR,0.970191089161882,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C5","R3, clock from first invoice receipt, lower limit",0.84,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,vendor_low,0.836443481246431,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C5","R3, clock from first invoice receipt, upper limit",1.13,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,vendor_high,1.12532498679586,yes
+"Paper §4.3, Pitfall 4; letter R1C5","R3 with invoice status and vendor strata, HR",1.14,results/21_clustered_cox/cox_clustered.csv,18,model = vendor-stratified + invoice status; signal = R3,HR,1.14332506960242,yes
+"Paper §4.3, Pitfall 4; letter R1C5","R3 with invoice status and vendor strata, lower limit",1.04,results/21_clustered_cox/cox_clustered.csv,18,model = vendor-stratified + invoice status; signal = R3,vendor_low,1.03525368479906,yes
+"Paper §4.3, Pitfall 4; letter R1C5","R3 with invoice status and vendor strata, upper limit",1.26,results/21_clustered_cox/cox_clustered.csv,18,model = vendor-stratified + invoice status; signal = R3,vendor_high,1.26267815703075,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C3, R3C2","R3, day-30 landmark, difference (days)",-12.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",difference,-12.480832073844994,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C3, R3C2","R3, day-30 landmark, lower limit (days)",-19.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",vendor_low,-19.493185980312543,yes
+"Paper §4.3, Pitfall 4; Table 4; letter R1C3, R3C2","R3, day-30 landmark, upper limit (days)",-6.8,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",vendor_high,-6.824911944972856,yes
+"Paper §4.3, Pitfall 4; letter R1C5, R3C2","R3, day-30 landmark, invoice by day 30, difference (days)",-3.6,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,5,"analysis = R3, day-30 landmark, invoice received by day 30",difference,-3.5661686951663967,yes
+"Paper §4.3, Pitfall 4; letter R1C5, R3C2","R3, day-30 landmark, invoice by day 30, lower limit (days)",-10.0,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,5,"analysis = R3, day-30 landmark, invoice received by day 30",vendor_low,-10.012621970373376,yes
+"Paper §4.3, Pitfall 4; letter R1C5, R3C2","R3, day-30 landmark, invoice by day 30, upper limit (days)",5.0,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,5,"analysis = R3, day-30 landmark, invoice received by day 30",vendor_high,4.96449952778334,yes
+"Paper §4.3, Pitfall 4; letter R3C2",R3 items flagged by day 30,521,results/22_rmst_bootstrap/landmark_counts.csv,3,quantity = R3_flagged_by_day_30,items,521,yes
+"Paper §4.3, Pitfall 4; letter R3C2",comparison items first flagged after day 30,"1,427",results/22_rmst_bootstrap/landmark_counts.csv,4,quantity = R3_first_flagged_after_day_30,items,1427,yes
+"Paper §4.3, Pitfall 4; letter R3C2",other landmark items with an invoice by day 30 (521 not included),"106,303",results/22_rmst_bootstrap/landmark_counts.csv,5,quantity = not_flagged_by_day_30_with_invoice_by_day_30,items,106303,yes
+"Paper §4.3, Pitfall 4; letter R3C2",other items in the landmark set,"189,142",results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",comparison,189142,yes
+"Paper §4.3, Pitfall 4; letter R1C4","days 0-60, items at risk at start","203,607",results/21_clustered_cox/at_risk_and_events_by_period.csv,6,period = 0-60; signal = R3,at_risk_at_start,203607,yes
+Letter R1C4,"days 0-60, all payments","52,642",results/21_clustered_cox/at_risk_and_events_by_period.csv,6,period = 0-60; signal = R3,all_events,52642,yes
+Letter R1C4,"days 0-60, R3 payments",302,results/21_clustered_cox/at_risk_and_events_by_period.csv,6,period = 0-60; signal = R3,flagged_events,302,yes
+Letter R1C4,"R3, days 0-60, main, HR",1.23,results/21_clustered_cox/cox_clustered.csv,36,model = by period; signal = R3_p1,HR,1.23328892286219,yes
+Letter R1C4,"R3, days 0-60, main, lower limit",0.91,results/21_clustered_cox/cox_clustered.csv,36,model = by period; signal = R3_p1,vendor_low,0.90785373586427,yes
+Letter R1C4,"R3, days 0-60, main, upper limit",1.68,results/21_clustered_cox/cox_clustered.csv,36,model = by period; signal = R3_p1,vendor_high,1.67538173514988,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 0-60, with invoice status, HR",0.90,results/21_clustered_cox/cox_clustered.csv,56,model = by period + invoice status; signal = R3_p1,HR,0.896935008871656,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 0-60, with invoice status, lower limit",0.68,results/21_clustered_cox/cox_clustered.csv,56,model = by period + invoice status; signal = R3_p1,vendor_low,0.678809651383919,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 0-60, with invoice status, upper limit",1.19,results/21_clustered_cox/cox_clustered.csv,56,model = by period + invoice status; signal = R3_p1,vendor_high,1.18515169679665,yes
+"Paper §4.3, Pitfall 4; letter R1C4","days 60-90, items at risk at start","134,239",results/21_clustered_cox/at_risk_and_events_by_period.csv,7,period = 60-90; signal = R3,at_risk_at_start,134239,yes
+Letter R1C4,"days 60-90, all payments","47,943",results/21_clustered_cox/at_risk_and_events_by_period.csv,7,period = 60-90; signal = R3,all_events,47943,yes
+Letter R1C4,"days 60-90, R3 payments",542,results/21_clustered_cox/at_risk_and_events_by_period.csv,7,period = 60-90; signal = R3,flagged_events,542,yes
+Letter R1C4,"R3, days 60-90, main, HR",1.32,results/21_clustered_cox/cox_clustered.csv,37,model = by period; signal = R3_p2,HR,1.32275370092523,yes
+Letter R1C4,"R3, days 60-90, main, lower limit",1.02,results/21_clustered_cox/cox_clustered.csv,37,model = by period; signal = R3_p2,vendor_low,1.0154882389446,yes
+Letter R1C4,"R3, days 60-90, main, upper limit",1.72,results/21_clustered_cox/cox_clustered.csv,37,model = by period; signal = R3_p2,vendor_high,1.72299125308417,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 60-90, with invoice status, HR",1.09,results/21_clustered_cox/cox_clustered.csv,57,model = by period + invoice status; signal = R3_p2,HR,1.08569731115769,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 60-90, with invoice status, lower limit",0.85,results/21_clustered_cox/cox_clustered.csv,57,model = by period + invoice status; signal = R3_p2,vendor_low,0.850636528788756,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 60-90, with invoice status, upper limit",1.39,results/21_clustered_cox/cox_clustered.csv,57,model = by period + invoice status; signal = R3_p2,vendor_high,1.38571365273189,yes
+"Paper §4.3, Pitfall 4; letter R1C4","days 90-120, items at risk at start","76,754",results/21_clustered_cox/at_risk_and_events_by_period.csv,8,period = 90-120; signal = R3,at_risk_at_start,76754,yes
+Letter R1C4,"days 90-120, all payments","38,891",results/21_clustered_cox/at_risk_and_events_by_period.csv,8,period = 90-120; signal = R3,all_events,38891,yes
+Letter R1C4,"days 90-120, R3 payments",563,results/21_clustered_cox/at_risk_and_events_by_period.csv,8,period = 90-120; signal = R3,flagged_events,563,yes
+Letter R1C4,"R3, days 90-120, main, HR",1.49,results/21_clustered_cox/cox_clustered.csv,38,model = by period; signal = R3_p3,HR,1.48526675029764,yes
+Letter R1C4,"R3, days 90-120, main, lower limit",1.15,results/21_clustered_cox/cox_clustered.csv,38,model = by period; signal = R3_p3,vendor_low,1.15272581497111,yes
+Letter R1C4,"R3, days 90-120, main, upper limit",1.91,results/21_clustered_cox/cox_clustered.csv,38,model = by period; signal = R3_p3,vendor_high,1.91373984245768,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 90-120, with invoice status, HR",1.14,results/21_clustered_cox/cox_clustered.csv,58,model = by period + invoice status; signal = R3_p3,HR,1.1402586871528,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 90-120, with invoice status, lower limit",0.93,results/21_clustered_cox/cox_clustered.csv,58,model = by period + invoice status; signal = R3_p3,vendor_low,0.926262555704676,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days 90-120, with invoice status, upper limit",1.40,results/21_clustered_cox/cox_clustered.csv,58,model = by period + invoice status; signal = R3_p3,vendor_high,1.40369473603332,yes
+"Paper §4.3, Pitfall 4; letter R1C4","days >120, items at risk at start","32,293",results/21_clustered_cox/at_risk_and_events_by_period.csv,9,period = >120; signal = R3,at_risk_at_start,32293,yes
+Letter R1C4,"days >120, all payments","24,143",results/21_clustered_cox/at_risk_and_events_by_period.csv,9,period = >120; signal = R3,all_events,24143,yes
+Letter R1C4,"days >120, R3 payments",441,results/21_clustered_cox/at_risk_and_events_by_period.csv,9,period = >120; signal = R3,flagged_events,441,yes
+Letter R1C4,"R3, days >120, main, HR",1.76,results/21_clustered_cox/cox_clustered.csv,39,model = by period; signal = R3_p4,HR,1.76105465214492,yes
+Letter R1C4,"R3, days >120, main, lower limit",1.27,results/21_clustered_cox/cox_clustered.csv,39,model = by period; signal = R3_p4,vendor_low,1.27285962692333,yes
+Letter R1C4,"R3, days >120, main, upper limit",2.44,results/21_clustered_cox/cox_clustered.csv,39,model = by period; signal = R3_p4,vendor_high,2.43649293468248,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days >120, with invoice status, HR",1.18,results/21_clustered_cox/cox_clustered.csv,59,model = by period + invoice status; signal = R3_p4,HR,1.17852117110249,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days >120, with invoice status, lower limit",0.87,results/21_clustered_cox/cox_clustered.csv,59,model = by period + invoice status; signal = R3_p4,vendor_low,0.866572322491614,yes
+"Paper §4.3, Pitfall 4 (HR); letter R1C4, R2C4","R3, days >120, with invoice status, upper limit",1.60,results/21_clustered_cox/cox_clustered.csv,59,model = by period + invoice status; signal = R3_p4,vendor_high,1.60276541805917,yes
+Paper Table 4,"R2a, HR main model, HR",1.28,results/21_clustered_cox/cox_clustered.csv,2,model = main; signal = R2a,HR,1.27805123196305,yes
+Paper Table 4,"R2a, HR main model, lower limit",0.83,results/21_clustered_cox/cox_clustered.csv,2,model = main; signal = R2a,vendor_low,0.828812922255041,yes
+Paper Table 4,"R2a, HR main model, upper limit",1.97,results/21_clustered_cox/cox_clustered.csv,2,model = main; signal = R2a,vendor_high,1.97078847066966,yes
+Paper Table 4,"R3, HR main model, HR",1.44,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,HR,1.43827528557422,yes
+Paper Table 4,"R3, HR main model, lower limit",1.22,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,vendor_low,1.22231350725622,yes
+Paper Table 4,"R3, HR main model, upper limit",1.69,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,vendor_high,1.69239379652865,yes
+Paper Table 4,"Rework, HR main model, HR",4.84,results/21_clustered_cox/cox_clustered.csv,4,model = main; signal = lam_lai,HR,4.84167616747776,yes
+Paper Table 4,"Rework, HR main model, lower limit",3.29,results/21_clustered_cox/cox_clustered.csv,4,model = main; signal = lam_lai,vendor_low,3.29248980591912,yes
+Paper Table 4,"Rework, HR main model, upper limit",7.12,results/21_clustered_cox/cox_clustered.csv,4,model = main; signal = lam_lai,vendor_high,7.11978760528864,yes
+Paper Table 4,"R6, HR main model, HR",0.52,results/21_clustered_cox/cox_clustered.csv,5,model = main; signal = R6,HR,0.52354766036624,yes
+Paper Table 4,"R6, HR main model, lower limit",0.31,results/21_clustered_cox/cox_clustered.csv,5,model = main; signal = R6,vendor_low,0.309093334816523,yes
+Paper Table 4,"R6, HR main model, upper limit",0.89,results/21_clustered_cox/cox_clustered.csv,5,model = main; signal = R6,vendor_high,0.886794122680353,yes
+Paper Table 4,"R7b, HR main model, HR",4.60,results/21_clustered_cox/cox_clustered.csv,6,model = main; signal = R7b,HR,4.59989378265929,yes
+Paper Table 4,"R7b, HR main model, lower limit",2.47,results/21_clustered_cox/cox_clustered.csv,6,model = main; signal = R7b,vendor_low,2.46587315833541,yes
+Paper Table 4,"R7b, HR main model, upper limit",8.58,results/21_clustered_cox/cox_clustered.csv,6,model = main; signal = R7b,vendor_high,8.5807425820844,yes
+Paper Table 4,"R2a, HR invoice status added, HR",0.89,results/21_clustered_cox/cox_clustered.csv,7,model = main + invoice status; signal = R2a,HR,0.894071992941232,yes
+Paper Table 4,"R2a, HR invoice status added, lower limit",0.62,results/21_clustered_cox/cox_clustered.csv,7,model = main + invoice status; signal = R2a,vendor_low,0.618672544526937,yes
+Paper Table 4,"R2a, HR invoice status added, upper limit",1.29,results/21_clustered_cox/cox_clustered.csv,7,model = main + invoice status; signal = R2a,vendor_high,1.29206433295522,yes
+Paper Table 4,"R3, HR invoice status added, HR",1.08,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,HR,1.08438714293562,yes
+Paper Table 4,"R3, HR invoice status added, lower limit",0.95,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,vendor_low,0.948437849789798,yes
+Paper Table 4,"R3, HR invoice status added, upper limit",1.24,results/21_clustered_cox/cox_clustered.csv,8,model = main + invoice status; signal = R3,vendor_high,1.23982343811426,yes
+Paper Table 4,"Rework, HR invoice status added, HR",4.13,results/21_clustered_cox/cox_clustered.csv,9,model = main + invoice status; signal = lam_lai,HR,4.12961290724944,yes
+Paper Table 4,"Rework, HR invoice status added, lower limit",2.86,results/21_clustered_cox/cox_clustered.csv,9,model = main + invoice status; signal = lam_lai,vendor_low,2.85800588034744,yes
+Paper Table 4,"Rework, HR invoice status added, upper limit",5.97,results/21_clustered_cox/cox_clustered.csv,9,model = main + invoice status; signal = lam_lai,vendor_high,5.96699358842746,yes
+Paper Table 4,"R6, HR invoice status added, HR",0.60,results/21_clustered_cox/cox_clustered.csv,10,model = main + invoice status; signal = R6,HR,0.597780571597307,yes
+Paper Table 4,"R6, HR invoice status added, lower limit",0.39,results/21_clustered_cox/cox_clustered.csv,10,model = main + invoice status; signal = R6,vendor_low,0.389196701205202,yes
+Paper Table 4,"R6, HR invoice status added, upper limit",0.92,results/21_clustered_cox/cox_clustered.csv,10,model = main + invoice status; signal = R6,vendor_high,0.918151697259112,yes
+Paper Table 4,"R7b, HR invoice status added, HR",4.11,results/21_clustered_cox/cox_clustered.csv,11,model = main + invoice status; signal = R7b,HR,4.11469837150295,yes
+Paper Table 4,"R7b, HR invoice status added, lower limit",2.41,results/21_clustered_cox/cox_clustered.csv,11,model = main + invoice status; signal = R7b,vendor_low,2.4147747266905,yes
+Paper Table 4,"R7b, HR invoice status added, upper limit",7.01,results/21_clustered_cox/cox_clustered.csv,11,model = main + invoice status; signal = R7b,vendor_high,7.01131351977209,yes
+Paper Table 4,"R2a, HR vendor-stratified, HR",2.00,results/21_clustered_cox/cox_clustered.csv,12,model = vendor-stratified; signal = R2a,HR,2.00465344769837,yes
+Paper Table 4,"R2a, HR vendor-stratified, lower limit",1.45,results/21_clustered_cox/cox_clustered.csv,12,model = vendor-stratified; signal = R2a,vendor_low,1.45033312934064,yes
+Paper Table 4,"R2a, HR vendor-stratified, upper limit",2.77,results/21_clustered_cox/cox_clustered.csv,12,model = vendor-stratified; signal = R2a,vendor_high,2.77083613693355,yes
+Paper Table 4,"R3, HR vendor-stratified, HR",1.29,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,HR,1.28539213715623,yes
+Paper Table 4,"R3, HR vendor-stratified, lower limit",1.15,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,vendor_low,1.15382860843558,yes
+Paper Table 4,"R3, HR vendor-stratified, upper limit",1.43,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,vendor_high,1.43195699446491,yes
+Paper Table 4,"Rework, HR vendor-stratified, HR",5.25,results/21_clustered_cox/cox_clustered.csv,14,model = vendor-stratified; signal = lam_lai,HR,5.24631777269229,yes
+Paper Table 4,"Rework, HR vendor-stratified, lower limit",3.96,results/21_clustered_cox/cox_clustered.csv,14,model = vendor-stratified; signal = lam_lai,vendor_low,3.96189710774085,yes
+Paper Table 4,"Rework, HR vendor-stratified, upper limit",6.95,results/21_clustered_cox/cox_clustered.csv,14,model = vendor-stratified; signal = lam_lai,vendor_high,6.94713906585061,yes
+Paper Table 4,"R6, HR vendor-stratified, HR",1.15,results/21_clustered_cox/cox_clustered.csv,15,model = vendor-stratified; signal = R6,HR,1.15380484631,yes
+Paper Table 4,"R6, HR vendor-stratified, lower limit",0.93,results/21_clustered_cox/cox_clustered.csv,15,model = vendor-stratified; signal = R6,vendor_low,0.930754134347266,yes
+Paper Table 4,"R6, HR vendor-stratified, upper limit",1.43,results/21_clustered_cox/cox_clustered.csv,15,model = vendor-stratified; signal = R6,vendor_high,1.43030857907718,yes
+Paper Table 4,"R7b, HR vendor-stratified, HR",3.77,results/21_clustered_cox/cox_clustered.csv,16,model = vendor-stratified; signal = R7b,HR,3.77193953574292,yes
+Paper Table 4,"R7b, HR vendor-stratified, lower limit",2.94,results/21_clustered_cox/cox_clustered.csv,16,model = vendor-stratified; signal = R7b,vendor_low,2.94419608041193,yes
+Paper Table 4,"R7b, HR vendor-stratified, upper limit",4.83,results/21_clustered_cox/cox_clustered.csv,16,model = vendor-stratified; signal = R7b,vendor_high,4.83239820742848,yes
+Paper Table 4,"R2a, HR key sensitivity, HR",1.03,results/21_clustered_cox/cox_clustered.csv,22,model = creation-time covariates; signal = R2a,HR,1.02895979886155,yes
+Paper Table 4,"R2a, HR key sensitivity, lower limit",0.78,results/21_clustered_cox/cox_clustered.csv,22,model = creation-time covariates; signal = R2a,vendor_low,0.775781031480979,yes
+Paper Table 4,"R2a, HR key sensitivity, upper limit",1.36,results/21_clustered_cox/cox_clustered.csv,22,model = creation-time covariates; signal = R2a,vendor_high,1.36476431455409,yes
+Paper Table 4,"R3, HR key sensitivity, HR",0.97,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,HR,0.970191089161882,yes
+Paper Table 4,"R3, HR key sensitivity, lower limit",0.84,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,vendor_low,0.836443481246431,yes
+Paper Table 4,"R3, HR key sensitivity, upper limit",1.13,results/21_clustered_cox/cox_clustered.csv,73,model = clock from invoice; signal = R3,vendor_high,1.12532498679586,yes
+Paper Table 4,"Rework, HR key sensitivity, HR",0.63,results/21_clustered_cox/cox_clustered.csv,114,model = debit-memo status; signal = lam_lai,HR,0.626790552711048,yes
+Paper Table 4,"Rework, HR key sensitivity, lower limit",0.37,results/21_clustered_cox/cox_clustered.csv,114,model = debit-memo status; signal = lam_lai,vendor_low,0.372424677807102,yes
+Paper Table 4,"Rework, HR key sensitivity, upper limit",1.05,results/21_clustered_cox/cox_clustered.csv,114,model = debit-memo status; signal = lam_lai,vendor_high,1.05488819720831,yes
+Paper Table 4,"R6, HR key sensitivity, HR",0.48,results/21_clustered_cox/cox_clustered.csv,110,model = without two R6 vendors; signal = R6,HR,0.477811611701457,yes
+Paper Table 4,"R6, HR key sensitivity, lower limit",0.24,results/21_clustered_cox/cox_clustered.csv,110,model = without two R6 vendors; signal = R6,vendor_low,0.244900366540548,yes
+Paper Table 4,"R6, HR key sensitivity, upper limit",0.93,results/21_clustered_cox/cox_clustered.csv,110,model = without two R6 vendors; signal = R6,vendor_high,0.93223190925255,yes
+Paper Table 4,"R7b, HR key sensitivity, HR",1.42,results/21_clustered_cox/cox_clustered.csv,96,model = common origin; signal = R7b,HR,1.41500418697421,yes
+Paper Table 4,"R7b, HR key sensitivity, lower limit",0.60,results/21_clustered_cox/cox_clustered.csv,96,model = common origin; signal = R7b,vendor_low,0.603043070593394,yes
+Paper Table 4,"R7b, HR key sensitivity, upper limit",3.32,results/21_clustered_cox/cox_clustered.csv,96,model = common origin; signal = R7b,vendor_high,3.32022196554607,yes
+Paper Table 4,"R2a, ΔRMST, difference (days)",2.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,2,"analysis = R2a, day-30 landmark",difference,2.489130937696729,yes
+Paper Table 4,"R2a, ΔRMST, lower limit (days)",-25.8,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,2,"analysis = R2a, day-30 landmark",vendor_low,-25.80019695758126,yes
+Paper Table 4,"R2a, ΔRMST, upper limit (days)",17.7,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,2,"analysis = R2a, day-30 landmark",vendor_high,17.68956433278779,yes
+Paper Table 4,"R3, ΔRMST, difference (days)",-12.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",difference,-12.480832073844994,yes
+Paper Table 4,"R3, ΔRMST, lower limit (days)",-19.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",vendor_low,-19.493185980312543,yes
+Paper Table 4,"R3, ΔRMST, upper limit (days)",-6.8,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",vendor_high,-6.824911944972856,yes
+Paper Table 4,"Rework, ΔRMST, difference (days)",-29.3,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,4,"analysis = lam_lai, day-30 landmark",difference,-29.25830079525337,yes
+Paper Table 4,"Rework, ΔRMST, lower limit (days)",-37.0,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,4,"analysis = lam_lai, day-30 landmark",vendor_low,-36.98406093203707,yes
+Paper Table 4,"Rework, ΔRMST, upper limit (days)",-19.3,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,4,"analysis = lam_lai, day-30 landmark",vendor_high,-19.259482620200963,yes
+Paper Table 4,"R6, ΔRMST, difference (days)",21.2,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,6,"analysis = R6, all items",difference,21.171321553306683,yes
+Paper Table 4,"R6, ΔRMST, lower limit (days)",4.6,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,6,"analysis = R6, all items",vendor_low,4.601643576630725,yes
+Paper Table 4,"R6, ΔRMST, upper limit (days)",35.4,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,6,"analysis = R6, all items",vendor_high,35.371022745572986,yes
+Paper Table 4,"R7b, ΔRMST, difference (days)",-47.4,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,8,"analysis = R7b, all items",difference,-47.36192988002554,yes
+Paper Table 4,"R7b, ΔRMST, lower limit (days)",-55.9,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,8,"analysis = R7b, all items",vendor_low,-55.94241480611582,yes
+Paper Table 4,"R7b, ΔRMST, upper limit (days)",-26.0,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,8,"analysis = R7b, all items",vendor_high,-26.039293017906733,yes
+"Paper Table 4, note b",R2a items flagged by day 30,271,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,2,"analysis = R2a, day-30 landmark",flagged,271,yes
+"Paper Table 4, note b",R3 items flagged by day 30,521,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",flagged,521,yes
+"Paper Table 4, note b",lam_lai items flagged by day 30,262,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,4,"analysis = lam_lai, day-30 landmark",flagged,262,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, HR",0.81,results/21_clustered_cox/cox_clustered.csv,101,model = common origin without vendorID_0550; signal = R7b,HR,0.809827856406933,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, lower limit",0.48,results/21_clustered_cox/cox_clustered.csv,101,model = common origin without vendorID_0550; signal = R7b,vendor_low,0.478600889990778,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, upper limit",1.37,results/21_clustered_cox/cox_clustered.csv,101,model = common origin without vendorID_0550; signal = R7b,vendor_high,1.37028821034011,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, ΔRMST, difference (days)",-6.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,9,"analysis = R7b, common origin without vendorID_0550",difference,-6.490022514646995,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, ΔRMST, lower limit (days)",-18.9,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,9,"analysis = R7b, common origin without vendorID_0550",vendor_low,-18.892366093840156,yes
+"Paper Table 4, note g","R7b, common origin without vendorID_0550, ΔRMST, upper limit (days)",5.0,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,9,"analysis = R7b, common origin without vendorID_0550",vendor_high,5.01039043604304,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, HR",0.58,results/21_clustered_cox/cox_clustered.csv,85,model = R6 time-varying; signal = R6,HR,0.581179167235337,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, lower limit",0.33,results/21_clustered_cox/cox_clustered.csv,85,model = R6 time-varying; signal = R6,vendor_low,0.32953996793586,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, upper limit",1.02,results/21_clustered_cox/cox_clustered.csv,85,model = R6 time-varying; signal = R6,vendor_high,1.02497195270135,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, vendor-stratified, HR",1.33,results/21_clustered_cox/cox_clustered.csv,90,"model = R6 time-varying, vendor-stratified; signal = R6",HR,1.32671094493299,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, vendor-stratified, lower limit",1.06,results/21_clustered_cox/cox_clustered.csv,90,"model = R6 time-varying, vendor-stratified; signal = R6",vendor_low,1.06396759430187,yes
+Paper §3.5; letter R1C4,"R6 as time-varying, vendor-stratified, upper limit",1.65,results/21_clustered_cox/cox_clustered.csv,90,"model = R6 time-varying, vendor-stratified; signal = R6",vendor_high,1.65433791483088,yes
+"Paper §4.3, Pitfall 1","Rework, covariates known at creation only, HR",1.48,results/21_clustered_cox/cox_clustered.csv,24,model = creation-time covariates; signal = lam_lai,HR,1.47972790320012,yes
+"Paper §4.3, Pitfall 1","Rework, covariates known at creation only, lower limit",1.14,results/21_clustered_cox/cox_clustered.csv,24,model = creation-time covariates; signal = lam_lai,vendor_low,1.14160732019377,yes
+"Paper §4.3, Pitfall 1","Rework, covariates known at creation only, upper limit",1.92,results/21_clustered_cox/cox_clustered.csv,24,model = creation-time covariates; signal = lam_lai,vendor_high,1.91799284112628,yes
+"Paper §4.3, Pitfall 2","R7b, common origin without vendorID_0550, with invoice status, HR",1.93,results/21_clustered_cox/cox_clustered.csv,106,model = common origin without vendorID_0550 + invoice status; signal = R7b,HR,1.92900609067367,yes
+"Paper §4.3, Pitfall 2","R7b, common origin without vendorID_0550, with invoice status, lower limit",1.52,results/21_clustered_cox/cox_clustered.csv,106,model = common origin without vendorID_0550 + invoice status; signal = R7b,vendor_low,1.52493626827614,yes
+"Paper §4.3, Pitfall 2","R7b, common origin without vendorID_0550, with invoice status, upper limit",2.44,results/21_clustered_cox/cox_clustered.csv,106,model = common origin without vendorID_0550 + invoice status; signal = R7b,vendor_high,2.44014427046356,yes
+Paper §3.2,"ambiguous items, Δ = 60 min",54,results/20_pairing_audit/pairing_audit.csv,3,delta_min = 60,ambiguous_items,54,yes
+Paper §3.2,"ambiguous items, Δ = 30 min",51,results/20_pairing_audit/pairing_audit.csv,2,delta_min = 30,ambiguous_items,51,yes
+Paper §3.2,"ambiguous items, Δ = 1440 min",205,results/20_pairing_audit/pairing_audit.csv,6,delta_min = 1440,ambiguous_items,205,yes
+"Paper §3.5; letter R1C4, R2C7",deleted items without an invoice receipt,"7,265",results/21_clustered_cox/sample_counts.csv,3,quantity = deleted_without_invoice_receipt,items,7265,yes
+"Paper §3.2, §3.5",deleted items,"7,280",results/21_clustered_cox/sample_counts.csv,2,quantity = deleted_items,items,7280,yes
+"Letter R1C4, R2C7",deleted items with an R3 signal,0,results/21_clustered_cox/sample_counts.csv,5,quantity = deleted_with_R3_signal,items,0,yes
+Letter R2C7,deleted items with an R2a signal,4,results/21_clustered_cox/sample_counts.csv,4,quantity = deleted_with_R2a_signal,items,4,yes
+Letter R2C7,deleted items with an R6 signal,2,results/21_clustered_cox/sample_counts.csv,7,quantity = deleted_with_R6_signal,items,2,yes
+Paper §3.5; letter R1C3,"purchase orders, analysis set","56,505",results/21_clustered_cox/clusters.csv,2,set = analysis set,purchase_orders,56505,yes
+Paper §3.5; letter R1C3,"vendors, analysis set","1,272",results/21_clustered_cox/clusters.csv,2,set = analysis set,vendors,1272,yes
+Paper §3.5; letter R1C3,purchase orders with an R3 item,"1,455",results/21_clustered_cox/clusters.csv,5,set = R3,purchase_orders,1455,yes
+Paper §3.5; letter R1C3,vendors with an R3 item,315,results/21_clustered_cox/clusters.csv,5,set = R3,vendors,315,yes
+Paper §3.1; letter R1C3,purchase orders in scope,"58,074",results/21_clustered_cox/clusters.csv,3,set = scope,purchase_orders,58074,yes
+"Paper §4.3, Pitfall 4; letter R1C5","R3, landmark 14 days after invoice, Packaging (days)",-3.9,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,11,"analysis = R3, landmark 14 days after invoice, Packaging",difference,-3.860138919060425,yes
+Letter R1C5,"R3, landmark 14 days after invoice, Additives (days)",-3.6,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,13,"analysis = R3, landmark 14 days after invoice, Additives",difference,-3.6076448550799824,yes
+Letter R1C5,"R3, landmark 14 days after invoice, Sales (days)",0.4,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,12,"analysis = R3, landmark 14 days after invoice, Sales",difference,0.3591308418955599,yes
+"Paper §4.3, Pitfall 4; letter R1C5","R3, landmark 14 days after invoice, Latex & Monomers (days)",4.2,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,14,"analysis = R3, landmark 14 days after invoice, Latex & Monomers",difference,4.1522943822072165,yes
+Letter R1C1,"Δ = 30 min, paired_clears","2,073",results/20_pairing_audit/pairing_audit.csv,2,delta_min = 30,paired_clears,2073,yes
+Letter R1C1,"Δ = 30 min, ambiguous_items",51,results/20_pairing_audit/pairing_audit.csv,2,delta_min = 30,ambiguous_items,51,yes
+Letter R1C1,"Δ = 30 min, items_with_status_changed_vs_60",21,results/20_pairing_audit/pairing_audit.csv,2,delta_min = 30,items_with_status_changed_vs_60,21,yes
+Letter R1C1,"Δ = 30 min, completed","163,640",results/20_pairing_audit/pairing_audit.csv,2,delta_min = 30,completed,163640,yes
+Letter R1C1,"Δ = 60 min, paired_clears","2,116",results/20_pairing_audit/pairing_audit.csv,3,delta_min = 60,paired_clears,2116,yes
+Letter R1C1,"Δ = 60 min, ambiguous_items",54,results/20_pairing_audit/pairing_audit.csv,3,delta_min = 60,ambiguous_items,54,yes
+Letter R1C1,"Δ = 60 min, items_with_status_changed_vs_60",0,results/20_pairing_audit/pairing_audit.csv,3,delta_min = 60,items_with_status_changed_vs_60,0,yes
+Letter R1C1,"Δ = 60 min, completed","163,619",results/20_pairing_audit/pairing_audit.csv,3,delta_min = 60,completed,163619,yes
+Letter R1C1,"Δ = 120 min, paired_clears","2,171",results/20_pairing_audit/pairing_audit.csv,4,delta_min = 120,paired_clears,2171,yes
+Letter R1C1,"Δ = 120 min, ambiguous_items",63,results/20_pairing_audit/pairing_audit.csv,4,delta_min = 120,ambiguous_items,63,yes
+Letter R1C1,"Δ = 120 min, items_with_status_changed_vs_60",14,results/20_pairing_audit/pairing_audit.csv,4,delta_min = 120,items_with_status_changed_vs_60,14,yes
+Letter R1C1,"Δ = 120 min, completed","163,605",results/20_pairing_audit/pairing_audit.csv,4,delta_min = 120,completed,163605,yes
+Letter R1C1,"Δ = 1440 min, paired_clears","2,397",results/20_pairing_audit/pairing_audit.csv,6,delta_min = 1440,paired_clears,2397,yes
+Letter R1C1,"Δ = 1440 min, ambiguous_items",205,results/20_pairing_audit/pairing_audit.csv,6,delta_min = 1440,ambiguous_items,205,yes
+Letter R1C1,"Δ = 1440 min, items_with_status_changed_vs_60",53,results/20_pairing_audit/pairing_audit.csv,6,delta_min = 1440,items_with_status_changed_vs_60,53,yes
+Letter R1C1,"Δ = 1440 min, completed","163,566",results/20_pairing_audit/pairing_audit.csv,6,delta_min = 1440,completed,163566,yes
+Letter R1C1,items with invoice cancellation,"5,500",results/20_pairing_audit/cancellation_counts.csv,2,quantity = items_with_invoice_cancellation,items,5500,yes
+Letter R1C1,items with 2plus cancellations,307,results/20_pairing_audit/cancellation_counts.csv,3,quantity = items_with_2plus_cancellations,items,307,yes
+Paper §3.2; letter R1C1,items with cancellation but no cancelled event,"1,026",results/20_pairing_audit/cancellation_counts.csv,4,quantity = items_with_cancellation_but_no_cancelled_event,items,1026,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, main (only HR in the letter), HR",1.44,results/21_clustered_cox/cox_clustered.csv,131,model = delta_1_day; signal = R3,HR,1.44264990278501,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, main (only HR in the letter), lower limit",1.23,results/21_clustered_cox/cox_clustered.csv,131,model = delta_1_day; signal = R3,vendor_low,1.22601165078362,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, main (only HR in the letter), upper limit",1.70,results/21_clustered_cox/cox_clustered.csv,131,model = delta_1_day; signal = R3,vendor_high,1.69756848613579,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, with invoice status (only HR in the letter), HR",1.09,results/21_clustered_cox/cox_clustered.csv,136,model = delta_1_day + invoice status; signal = R3,HR,1.08747802586615,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, with invoice status (only HR in the letter), lower limit",0.95,results/21_clustered_cox/cox_clustered.csv,136,model = delta_1_day + invoice status; signal = R3,vendor_low,0.951277250660703,yes
+"Letter R1C1, R2C5","R3 with Δ = 1 day, with invoice status (only HR in the letter), upper limit",1.24,results/21_clustered_cox/cox_clustered.csv,136,model = delta_1_day + invoice status; signal = R3,vendor_high,1.24317958399653,yes
+Letter R1C3,"R3, submitted interval, chinh, KTC_duoi",1.37,results/15_payment_time/hr_mo_hinh_chinh.csv,3,mo_hinh = chinh; bien = R3,KTC_duoi,1.3734304887223556,yes
+Letter R1C3,"R3, submitted interval, chinh, KTC_tren",1.51,results/15_payment_time/hr_mo_hinh_chinh.csv,3,mo_hinh = chinh; bien = R3,KTC_tren,1.5061816481290888,yes
+Letter R1C3,"R3, submitted interval, phan_tang_ncc, KTC_duoi",1.22,results/18_sensitivity/hr_g8.csv,3,mo_hinh = phan_tang_ncc; bien = R3,KTC_duoi,1.2246216187665495,yes
+Letter R1C3,"R3, submitted interval, phan_tang_ncc, KTC_tren",1.35,results/18_sensitivity/hr_g8.csv,3,mo_hinh = phan_tang_ncc; bien = R3,KTC_tren,1.3491783265490245,yes
+"Letter R1C3, R3C2","R3 main, clustered by purchase order, HR",1.44,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,HR,1.43827528557422,yes
+"Letter R1C3, R3C2","R3 main, clustered by purchase order, lower limit",1.33,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,po_low,1.32607563331216,yes
+"Letter R1C3, R3C2","R3 main, clustered by purchase order, upper limit",1.56,results/21_clustered_cox/cox_clustered.csv,3,model = main; signal = R3,po_high,1.55996818365989,yes
+Letter R1C3,"R3 vendor-stratified, clustered by purchase order, HR",1.29,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,HR,1.28539213715623,yes
+Letter R1C3,"R3 vendor-stratified, clustered by purchase order, lower limit",1.19,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,po_low,1.19464932590921,yes
+Letter R1C3,"R3 vendor-stratified, clustered by purchase order, upper limit",1.38,results/21_clustered_cox/cox_clustered.csv,13,model = vendor-stratified; signal = R3,po_high,1.38302756334424,yes
+"Letter R1C3, R3C2","R3, day-30 landmark, clustered by purchase order, difference (days)",-12.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",difference,-12.480832073844994,yes
+"Letter R1C3, R3C2","R3, day-30 landmark, clustered by purchase order, lower limit (days)",-17.2,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",po_low,-17.173339126900068,yes
+"Letter R1C3, R3C2","R3, day-30 landmark, clustered by purchase order, upper limit (days)",-7.5,results/22_rmst_bootstrap/rmst_cluster_bootstrap.csv,3,"analysis = R3, day-30 landmark",po_high,-7.4569452654331965,yes
+Letter R1C4,"R3, covariates known at creation only, HR",1.38,results/21_clustered_cox/cox_clustered.csv,23,model = creation-time covariates; signal = R3,HR,1.37612613549371,yes
+Letter R1C4,"R3, covariates known at creation only, lower limit",1.16,results/21_clustered_cox/cox_clustered.csv,23,model = creation-time covariates; signal = R3,vendor_low,1.15723901717761,yes
+Letter R1C4,"R3, covariates known at creation only, upper limit",1.64,results/21_clustered_cox/cox_clustered.csv,23,model = creation-time covariates; signal = R3,vendor_high,1.63641487426465,yes
+Letter R1C4,"R3, covariates known at creation only, with invoice status, HR",0.96,results/21_clustered_cox/cox_clustered.csv,28,model = creation-time covariates + invoice status; signal = R3,HR,0.961744188424637,yes
+Letter R1C4,"R3, covariates known at creation only, with invoice status, lower limit",0.82,results/21_clustered_cox/cox_clustered.csv,28,model = creation-time covariates + invoice status; signal = R3,vendor_low,0.819324182520719,yes
+Letter R1C4,"R3, covariates known at creation only, with invoice status, upper limit",1.13,results/21_clustered_cox/cox_clustered.csv,28,model = creation-time covariates + invoice status; signal = R3,vendor_high,1.12892052218314,yes
+"Letter R1C4, R2C7","R3, deleted items censored at deletion, HR",1.44,results/21_clustered_cox/cox_clustered.csv,141,model = deleted_censored; signal = R3,HR,1.43837190921301,yes
+"Letter R1C4, R2C7","R3, deleted items censored at deletion, with invoice status, HR",1.08,results/21_clustered_cox/cox_clustered.csv,146,model = deleted_censored + invoice status; signal = R3,HR,1.08447532879139,yes
+"Letter R1C4, R2C7","R3, deletion as competing event, HR",1.44,results/21_clustered_cox/cox_clustered.csv,151,model = deleted_subdistribution; signal = R3,HR,1.439406963159,yes
+"Letter R1C4, R2C7","R3, deletion as competing event, with invoice status, HR",1.08,results/21_clustered_cox/cox_clustered.csv,156,model = deleted_subdistribution + invoice status; signal = R3,HR,1.08483861066665,yes
+Letter R2C5,"R3, items without cancellations, HR",1.47,results/21_clustered_cox/cox_clustered.csv,123,model = no_cancellations; signal = R3,HR,1.47495178855125,yes
+Letter R2C5,"R3, items without cancellations, with invoice status, HR",1.11,results/21_clustered_cox/cox_clustered.csv,127,model = no_cancellations + invoice status; signal = R3,HR,1.10955975569784,yes

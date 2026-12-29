@@ -9,8 +9,9 @@ The analyses cover the three research questions of the paper: conformance with a
 | `src/` | Analysis scripts, run in the order given below. `cau_hinh.py` holds the default log path. |
 | `data/` | Place the event log here (not included). |
 | `results/` | Output of each step, one folder per step (`NN_name`, where `NN` is the step number). |
-| `cross_reading/` | Cross-reading of the manual trace review: 40 flagged cases classified by three readers, with the agreement scripts. |
+| `cross_reading/` | Cross-reading of the manual trace review: 40 flagged cases classified three times, once with the help of a large language model, with the agreement scripts. |
 | `thesis_sq4/` | Thesis only, not used in the paper: early-warning models (SQ4), added after release `v1.0-submission-r1`. See `thesis_sq4/README.md`. |
+| `docs/` | Pseudocode of the pairing, status and tie rules (`clearing_and_status_rules.md`), and the table that links each number added after peer review to its result file (`number_trace.csv`). |
 | `protocol/` | The rule acceptance criterion, as fixed on 18 October 2026 before the final samples were read, with the decision log. |
 | `process_exploration.ipynb`, `payment_time.ipynb` | Notebooks that reproduce the RQ1 and RQ3 tables and figures. |
 | `requirements.txt`, `requirements_used.txt` | Minimum library versions, and the exact versions used for the reported results (pip freeze). |
@@ -23,6 +24,7 @@ BPI Challenge 2019 event log: van Dongen, B.F. (2019), 4TU.ResearchData, https:/
 
 ```
 pip install -r requirements.txt
+Rscript -e 'install.packages("survival")'   # step 21 only
 ```
 
 Python 3.12 was used, with pandas 3.0.6, PM4Py 2.7.23.8 and lifelines 0.30.3 (other versions in `requirements_used.txt`). Graphviz is optional (only for PNG process maps).
@@ -51,15 +53,19 @@ Run every command from the repository root, in this order; later steps reuse fun
 | 16 | `python src/sq3_kiem_tra_co_che.py` | From signal to payment; rework and status definition | `results/15_payment_time` | §4.3 |
 | 17 | `jupyter notebook payment_time.ipynb` | Reproduces steps 15–16 | `results/17_notebook_payment_time` | §4.3 |
 | 18 | `python src/g8_kiem_tra.py` | Sensitivity analyses: vendor-stratified Cox, R6 without two vendors, R7b from a common time origin, covariates known at creation | `results/18_sensitivity` | §4.3, Fig. 3 |
-| 19 | `python src/make_figure3.py` | Draws Fig. 3 (hazard ratios under three Cox models) from the outputs of steps 15 and 18 | `results/19_figure3` | Fig. 3 |
+| 19 | `python src/make_figure3.py` | Draws Fig. 3 (hazard ratios under four Cox models: main, main with invoice status, vendor-stratified, common time origin). Run it after step 21, whose output it reads | `results/19_figure3` | Fig. 3 |
+| 20 | `python src/reviewer_checks.py prepare` | Added after peer review. Pairing audit: ambiguous pairs, relabelled clears, status changes and completed items for five values of Δ. Also writes the input files of steps 21–22 | `results/20_pairing_audit` | §3.2 |
+| 21 | `Rscript src/reviewer_cox.R` | Added after peer review. Cox models with standard errors clustered by vendor and by purchase order: invoice status, clock from the first invoice receipt, effects by period for every signal, R6 as time-varying, R7b with invoice status, deleted items kept (censored, or as a competing event), Δ = 1 day | `results/21_clustered_cox` | §3.5, §4.3, Table 4 |
+| 22 | `python src/reviewer_checks.py rmst` | Added after peer review. RMST differences with cluster-bootstrap intervals (500 replicates, seed 2026), including the comparison restricted to items with an invoice by day 30 and the four largest spend areas of R3 | `results/22_rmst_bootstrap` | §4.3, Table 4 |
+| 23 | `python src/number_trace.py` | Checks every number added after peer review against the result files | `docs/number_trace.csv` | all new numbers |
 
-Step 2 also prints a status split based on a preliminary definition (completed 164,124); the status used in the paper is the final definition of step 6 (completed 163,619), counted in step 8. Steps 10–11 need PM4Py, step 13 also SciPy, and steps 15–18 lifelines. Step 13 is the slowest because it aligns every variant (`--bo-alignment` skips this part).
+Step 2 also prints a status split based on a preliminary definition (completed 164,124); the status used in the paper is the final definition of step 6 (completed 163,619), counted in step 8. Steps 10–11 need PM4Py, step 13 also SciPy, and steps 15–18 lifelines. Step 13 is the slowest because it aligns every variant (`--bo-alignment` skips this part). Steps 20–22 are exploratory: the rules and the main design were not changed. Step 21 needs R with the `survival` package; the versions used are in `results/21_clustered_cox/sessionInfo.txt`. Steps 20, 22 and 23 were run with Python 3.13, pandas 2.3.3, NumPy 2.5.5, PM4Py 2.7.23.18 and lifelines 0.30.3; the hazard ratios of the main model are identical to those of step 15.
 
 ## Manual trace review
 
 The validation samples are drawn with seed 2026 and exclude cases read in earlier checks (`results/*/validation_samples`). The manual-reading file of the final validation is `results/07_rule_validation/validation_samples/kiem_chung_cuoi_nhan_xet.csv`: one row per case, with the rule (`luat`), the sample (`nhom`: flagged or unflagged), the class (`ket_qua`: `đúng` = true signal, `báo nhầm do dữ liệu` = false alarm caused by the data, `không xác định` = undetermined) and a note on the mechanism (`ghi_chu`). The acceptance criterion and its date are in `protocol/`.
 
-The reliability check of this reading (paper, Section 3.4) is in `cross_reading/`: a second reader classified 40 flagged cases (39 of 40 agree with the first reading, Cohen's kappa 0.66); a third reader, added later, classified every case as a true signal, including C17, a cancellation-only item the other two classified as a false alarm (all three agree on 38 of 40, Fleiss' kappa 0.32). See `cross_reading/README.md`.
+The reliability check of this reading (paper, Section 3.4) is in `cross_reading/`: a second reading, first classified by a large language model (Claude Opus 5.5) and then reviewed case by case by the second reader, covers 40 flagged cases (39 of 40 agree with the first reading, Cohen's kappa 0.66); a third reader, added later, classified every case as a true signal, including C17, a cancellation-only item the other two classified as a false alarm (all three agree on 38 of 40, Fleiss' kappa 0.32). See `cross_reading/README.md`.
 
 R5 was validated on a stratified sample of 37 cases over four strata; its manual-reading file is `results/05_r5_debit_memo/validation_samples/r5v22_theo_tang_nhan_xet.csv`.
 

@@ -3,3 +3,4 @@ data/*.xes.gz
 data/*.csv
 __pycache__/
 .ipynb_checkpoints/
+results/21_clustered_cox/tmp/

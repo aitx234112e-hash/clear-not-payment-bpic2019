@@ -1,0 +1,6 @@
+delta_min,paired_clears,unpaired_cancellations,ambiguous_items,clears_relabelled_vs_60,items_with_status_changed_vs_60,completed,R1,R5
+30,2073,3769,51,43,21,163640,654,683
+60,2116,3726,54,0,0,163619,654,681
+120,2171,3671,63,55,14,163605,654,677
+1000,2309,3533,117,193,28,163591,653,664
+1440,2397,3445,205,281,53,163566,651,651

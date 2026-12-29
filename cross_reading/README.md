@@ -4,12 +4,12 @@ This folder documents the reliability check of the manual trace review (paper, S
 
 ## Design
 - Sample: 10 randomly drawn flagged cases for each accepted rule (R2a, R3, R6, R7b), 40 cases in total, drawn from the 20 flagged cases per rule that were read in the first reading.
-- Second reader: a colleague not involved in rule design, who classified the 40 cases given only `reader2_input.txt` (the review protocol and the traces of the 40 cases), without seeing the first reading.
+- Second reading: a large language model (Claude Opus 5.5, Anthropic) classified the 40 cases on 24 November 2026 from `reader2_input.txt` only (the review protocol and the traces of the 40 cases), without the first reading. A colleague not involved in rule design then checked each case against its trace and made the final decision (review on 24 November 2026, as confirmed by the reader). It is a human-reviewed reading, not an independent one. An earlier version of this file did not mention the language model; this was corrected for release `v1.1-camera-ready`.
 - Classes: true signal / false alarm caused by the data / undetermined.
 
 ## Files
 - `cross_reading_40_cases.csv`: first reading, second reading and agreed class for each case.
-- `reader2_input.txt`: the exact input given to the second reader (in Vietnamese).
+- `reader2_input.txt`: the exact input of the second reading (in Vietnamese).
 - `agreement.py`: computes percent agreement, Cohen's kappa and the list of disagreements.
 
 ## Result
