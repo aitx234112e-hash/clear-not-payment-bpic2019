@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this archive."
+title: "When a Clear Is Not a Payment: code and results"
+type: software
+authors:
+  - family-names: Tran
+    given-names: Xuan-Ai
+  - family-names: Nguyen
+    given-names: Thu
+    orcid: "https://orcid.org/0000-0002-0571-2117"
+  - family-names: Nguyen
+    given-names: Phuc
+    orcid: "https://orcid.org/0000-0002-6577-0159"
+version: v1.1-camera-ready
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/aitx234112e-hash/clear-not-payment-bpic2019"
