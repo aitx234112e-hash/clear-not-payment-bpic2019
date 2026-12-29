@@ -4,7 +4,7 @@ This folder documents the reliability check of the manual trace review (paper, S
 
 ## Design
 - Sample: 10 randomly drawn flagged cases for each accepted rule (R2a, R3, R6, R7b), 40 cases in total, drawn from the 20 flagged cases per rule that were read in the first reading.
-- Second reading: a large language model (Claude Opus 5.5, Anthropic) classified the 40 cases on 24 November 2026 from `reader2_input.txt` only (the review protocol and the traces of the 40 cases), without the first reading. A colleague not involved in rule design then checked each case against its trace and made the final decision (review on 24 November 2026, as confirmed by the reader). It is a human-reviewed reading, not an independent one. An earlier version of this file did not mention the language model; this was corrected for release `v1.1-camera-ready`.
+- Second reading: a large language model (Claude Opus 5.5, Anthropic) classified the 40 cases on 24 November 2026 from `reader2_input.txt` only (the review protocol and the traces of the 40 cases), without the first reading. A colleague not involved in rule design then checked each case against its trace and made the final decision (review on 24 November 2026, as confirmed by the reader). The model was also instructed not to open any other file and not to write a classification script. It is a human-reviewed reading, not an independent one: the reader saw the model's classes, which may have influenced the decisions, so the agreement below may be overstated. An earlier version of this file did not mention the language model; this was corrected for release `v1.1-camera-ready`.
 - Classes: true signal / false alarm caused by the data / undetermined.
 
 ## Files
@@ -21,7 +21,7 @@ This folder documents the reliability check of the manual trace review (paper, S
 - Table 2 of the paper reports the first reading against the pre-specified criterion and is not changed (R2a 16/2/2). The file of the first reading, `kiem_chung_cuoi_nhan_xet.csv`, is not modified.
 
 ## Third reader (added 27/11/2026)
-At the supervisor's request, a third reader, not involved in rule design, classified the same 40 cases from the same input (`reader2_input.txt`), without seeing the first or second reading. The third reader was added after the second reading and its result (above) were already available; the planned reliability check is readers 1–2, and the paper reports it as the main figure.
+At the supervisor's request, a third reader, not involved in rule design and working without AI tools, classified the same 40 cases from the same input (`reader2_input.txt`), without seeing the first or second reading. The third reader was added after the second reading and its result (above) were already available; the planned reliability check is readers 1–2, and the paper reports it as the main figure.
 
 Files: `cross_reading_40_cases_3_readers.csv` (the file above plus `reader3_class`, `reader3_note`; `agreed_class` unchanged) and `agreement_3_readers.py`. `cross_reading_40_cases.csv` and `agreement.py` are kept as they were.
 
