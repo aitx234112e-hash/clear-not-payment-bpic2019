@@ -1,0 +1,101 @@
+﻿ma,luat,case,ket_qua_lan_dau,ket_qua_doc_lai,khac_nhau,ghi_chu,ngay_doc
+D001,R3,4508048306_00010,đúng,đúng,,"Clear Invoice (thanh_toan) lúc 08:29 ngày 28/09/2018, trong toàn bộ vết không có Record Goods Receipt nào.",2026-12-30
+D002,R6,4507032205_00060,đúng,đúng,,Cùng tài khoản người dùng thật user_208 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D003,R1,4508051516_00020,đúng,đúng,,Có Clear Invoice loại thanh_toan trước khi có lần Record Goods Receipt còn hiệu lực.,2026-12-30
+D004,R6,4508053705_00030,đúng,đúng,,Cùng tài khoản người dùng thật user_117 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D005,R7b,4508058968_00400,đúng,đúng,,"Ngày Vendor creates invoice là 2018-09-24, sớm hơn ngày Create Purchase Order Item là 2018-10-02.",2026-12-30
+D006,R6,4507040901_00070,đúng,đúng,,Cùng tài khoản người dùng thật user_148 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D007,R1,4508048991_00040,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 16/08/2018, Cancel Invoice Receipt 14/09/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-30
+D008,R7b,4507033835_00010,đúng,đúng,,"Ngày Vendor creates invoice là 2018-05-30, sớm hơn ngày Create Purchase Order Item là 2018-06-04.",2026-12-30
+D009,R6,4507005347_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_091 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D010,R3,4507002130_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-02-09 14:34:00; Change Price xảy ra sau đó lúc 2018-02-13 10:29:00.,2026-12-30
+D011,R3,4507000804_00020,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-01-18 12:53:00; Change Price xảy ra sau đó lúc 2018-03-02 14:17:00.,2026-12-30
+D012,R7b,4508070089_00290,đúng,đúng,,"Ngày Vendor creates invoice là 2018-11-20, sớm hơn ngày Create Purchase Order Item là 2018-11-23.",2026-12-30
+D013,R7b,4507021407_00330,đúng,đúng,,"Ngày Vendor creates invoice là 2018-03-02, sớm hơn ngày Create Purchase Order Item là 2018-04-09.",2026-12-30
+D014,R1,4508064093_00010,đúng,đúng,,Có Clear Invoice loại thanh_toan trước khi có lần Record Goods Receipt còn hiệu lực.,2026-12-30
+D015,R3,4507022858_00080,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-05-02 11:53:00; Change Price xảy ra sau đó lúc 2018-06-28 07:48:00.,2026-12-30
+D016,R7b,4508060634_00050,đúng,đúng,,"Ngày Vendor creates invoice là 2018-07-09, sớm hơn ngày Create Purchase Order Item là 2018-10-09.",2026-12-30
+D017,R2a,4507021947_00110,đúng,đúng,,Remove Payment Block lúc 2018-04-25 06:16:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-04-25 12:32:00.,2026-12-30
+D018,R2a,4507017560_00010,đúng,đúng,,Remove Payment Block lúc 2018-06-05 11:09:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-11-16 10:13:00.,2026-12-30
+D019,R2a,4507015785_00120,đúng,đúng,,Remove Payment Block lúc 2018-03-27 15:17:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-03-28 06:25:00.,2026-12-30
+D020,R1,4507004049_00030,báo nhầm do dữ liệu,không xác định,co,"Không có nhận hàng. Hóa đơn ghi 24/01/2018 đã bị hủy cùng ngày, trước cả hai lần Clear Invoice (05/02 và 15/02), và có debit memo. Có thể là bù trừ, nhưng cột Loại clear vẫn ghi thanh_toan.",2026-12-30
+D021,R6,4507010379_00260,đúng,đúng,,Cùng tài khoản người dùng thật user_136 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D022,R1,4507012059_00020,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 27/02/2018, Cancel Invoice Receipt 27/02/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-30
+D023,R2a,4507006177_00010,đúng,đúng,,Remove Payment Block lúc 2018-02-17 04:52:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-02-19 17:10:00.,2026-12-30
+D024,R6,4507021759_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_103 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D025,R6,4507003299_00180,đúng,đúng,,Cùng tài khoản người dùng thật user_194 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-30
+D026,R1,4508057520_00210,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 25/09/2018, Cancel Invoice Receipt 09/10/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D027,R7b,4507010300_00410,đúng,đúng,,"Ngày Vendor creates invoice là 2018-02-01, sớm hơn ngày Create Purchase Order Item là 2018-02-16.",2026-12-31
+D028,R7b,4508048892_00270,đúng,đúng,,"Ngày Vendor creates invoice là 2018-04-10, sớm hơn ngày Create Purchase Order Item là 2018-08-14.",2026-12-31
+D029,R7b,4508058968_00430,đúng,đúng,,"Ngày Vendor creates invoice là 2018-09-24, sớm hơn ngày Create Purchase Order Item là 2018-10-02.",2026-12-31
+D030,R3,4507005232_00090,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-02-07 16:36:00; Change Price xảy ra sau đó lúc 2018-02-08 12:21:00.,2026-12-31
+D031,R3,4507033393_00020,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-07-20 07:39:00; Change Price xảy ra sau đó lúc 2018-09-03 13:58:00.,2026-12-31
+D032,R2a,4507019586_00010,đúng,đúng,,Remove Payment Block lúc 2018-04-23 07:25:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-04-23 14:08:00.,2026-12-31
+D033,R6,4508070833_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_148 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D034,R6,4507040460_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_176 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D035,R7b,4507021608_00010,đúng,đúng,,"Ngày Vendor creates invoice là 2018-02-05, sớm hơn ngày Create Purchase Order Item là 2018-04-09.",2026-12-31
+D036,R7b,4507021407_00060,đúng,đúng,,"Ngày Vendor creates invoice là 2018-03-02, sớm hơn ngày Create Purchase Order Item là 2018-04-09.",2026-12-31
+D037,R7b,4508056772_00260,đúng,đúng,,"Ngày Vendor creates invoice là 2018-09-03, sớm hơn ngày Create Purchase Order Item là 2018-09-20.",2026-12-31
+D038,R1,4507014514_00010,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 08/03/2018, Cancel Invoice Receipt 27/03/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D039,R2a,4507029805_00010,không xác định,đúng,co,Có Remove Payment Block nhưng toàn bộ vết không có Record Goods Receipt.,2026-12-31
+D040,R3,4507004659_00020,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-03-16 11:49:00; Change Price xảy ra sau đó lúc 2018-03-16 13:06:00.,2026-12-31
+D041,R1,4507041706_00020,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 18/04/2018, Cancel Invoice Receipt 03/08/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D042,R1,4507019327_00250,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 18/04/2018, Cancel Invoice Receipt 03/08/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D043,R7b,4507014953_00530,đúng,đúng,,"Ngày Vendor creates invoice là 2018-02-02, sớm hơn ngày Create Purchase Order Item là 2018-03-08.",2026-12-31
+D044,R2a,4507015397_00030,đúng,đúng,,Remove Payment Block lúc 2018-04-05 15:49:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-04-09 12:22:00.,2026-12-31
+D045,R2a,4507015961_00250,đúng,đúng,,Remove Payment Block lúc 2018-03-27 15:17:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-03-28 07:38:00.,2026-12-31
+D046,R1,4508057520_00030,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 25/09/2018, Cancel Invoice Receipt 09/10/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D047,R1,4507021944_00120,báo nhầm do dữ liệu,đúng,co,"Lần thanh toán 26/07/2018 có nhận hàng 18/04 còn hiệu lực. Clear Invoice 26/10 diễn ra sau khi hủy hóa đơn (22/08) và hủy nhận hàng (02/10), có vẻ là bù trừ.",2026-12-31
+D048,R2a,4507021585_00050,đúng,đúng,,Remove Payment Block lúc 2018-04-25 06:16:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-04-25 13:01:00.,2026-12-31
+D049,R1,4508056956_00080,báo nhầm do dữ liệu,đúng,co,Có Clear Invoice loại thanh_toan trước khi có lần Record Goods Receipt còn hiệu lực.,2026-12-31
+D050,R2a,4507019327_00160,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 18/04/2018, Cancel Invoice Receipt 03/08/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D051,R6,4508061192_00040,đúng,đúng,,Cùng tài khoản người dùng thật user_148 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D052,R1,4507014355_00060,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 08/03/2018, Cancel Invoice Receipt 27/03/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D053,R3,4507028709_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-07-13 14:19:00; Change Price xảy ra sau đó lúc 2018-07-26 14:53:00.,2026-12-31
+D054,R1,4508042337_00020,đúng,đúng,,Có Clear Invoice loại thanh_toan trước khi có lần Record Goods Receipt còn hiệu lực.,2026-12-31
+D055,R6,4508061517_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_201 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D056,R3,4507014295_00100,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-03-21 10:29:00; Change Price xảy ra sau đó lúc 2018-03-29 10:17:00.,2026-12-31
+D057,R1,4507022550_00020,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 16/04/2018, Cancel Invoice Receipt 22/05/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D058,R3,4507026332_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-06-01 13:47:00; Change Price xảy ra sau đó lúc 2018-06-04 09:47:00.,2026-12-31
+D059,R2a,4507038928_00010,đúng,đúng,,Remove Payment Block lúc 2018-07-26 15:52:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-07-31 07:51:00.,2026-12-31
+D060,R6,4507017938_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_138 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D061,R6,4507027336_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_193 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D062,R6,4507013283_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_176 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D063,R6,4507023687_00200,đúng,đúng,,Cùng tài khoản người dùng thật user_064 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D064,R3,4507012662_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-04-06 11:24:00; Change Price xảy ra sau đó lúc 2018-04-23 12:02:00.,2026-12-31
+D065,R7b,4508064611_00350,đúng,đúng,,"Ngày Vendor creates invoice là 2018-10-22, sớm hơn ngày Create Purchase Order Item là 2018-10-29.",2026-12-31
+D066,R6,4508046298_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_194 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D067,R3,4507013270_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-05-04 13:45:00; Change Price xảy ra sau đó lúc 2018-05-07 07:42:00.,2026-12-31
+D068,R3,4508059911_00060,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-11-19 09:51:00; Change Price xảy ra sau đó lúc 2018-11-20 07:56:00.,2026-12-31
+D069,R3,4507017324_00020,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-04-12 12:45:00; Change Price xảy ra sau đó lúc 2018-04-13 12:28:00.,2026-12-31
+D070,R2a,4507017560_00020,đúng,đúng,,Remove Payment Block lúc 2018-06-05 11:09:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-11-16 10:13:00.,2026-12-31
+D071,R7b,4507021930_00240,đúng,đúng,,"Ngày Vendor creates invoice là 2018-05-31, sớm hơn ngày Create Purchase Order Item là 2018-06-01.",2026-12-31
+D072,R7b,4508049619_00070,đúng,đúng,,"Ngày Vendor creates invoice là 2018-08-01, sớm hơn ngày Create Purchase Order Item là 2018-08-17.",2026-12-31
+D073,R2a,4507000611_00010,đúng,đúng,,Remove Payment Block lúc 2018-02-14 16:04:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-02-15 12:30:00.,2026-12-31
+D074,R2a,4507019327_00120,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 18/04/2018, Cancel Invoice Receipt 03/08/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D075,R6,4507014372_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_176 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D076,R3,4507028653_00070,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-05-25 12:01:00; Change Price xảy ra sau đó lúc 2018-05-28 06:51:00.,2026-12-31
+D077,R6,4508065566_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_103 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D078,R2a,4507020977_00060,không xác định,đúng,co,Có Remove Payment Block nhưng toàn bộ vết không có Record Goods Receipt.,2026-12-31
+D079,R1,4507022550_00060,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 16/04/2018, Cancel Invoice Receipt 22/05/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D080,R2a,4507032456_00010,đúng,đúng,,Remove Payment Block lúc 2018-06-21 10:55:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-06-27 15:20:00.,2026-12-31
+D081,R3,4507002868_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-02-05 13:49:00; Change Price xảy ra sau đó lúc 2018-02-13 10:02:00.,2026-12-31
+D082,R7b,4507007646_00070,đúng,đúng,,"Ngày Vendor creates invoice là 2018-01-31, sớm hơn ngày Create Purchase Order Item là 2018-02-05.",2026-12-31
+D083,R1,4507025473_00140,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 25/04/2018, Cancel Invoice Receipt 07/06/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D084,R6,4508069394_00020,đúng,đúng,,Cùng tài khoản người dùng thật user_103 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D085,R2a,4507026595_00010,đúng,đúng,,Có Remove Payment Block nhưng toàn bộ vết không có Record Goods Receipt.,2026-12-31
+D086,R2a,4507021947_00490,đúng,đúng,,Remove Payment Block lúc 2018-04-25 06:16:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-04-25 14:06:00.,2026-12-31
+D087,R2a,4507008506_00020,đúng,đúng,,Remove Payment Block lúc 2018-02-17 04:52:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-02-19 17:11:00.,2026-12-31
+D088,R6,4508064149_00010,đúng,đúng,,Cùng tài khoản người dùng thật user_064 thực hiện Create Purchase Order Item và Record Goods Receipt.,2026-12-31
+D089,R3,4507004130_00040,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-02-14 10:14:00; Change Price xảy ra sau đó lúc 2018-02-16 13:08:00.,2026-12-31
+D090,R7b,4508049391_00040,đúng,đúng,,"Ngày Vendor creates invoice là 2018-08-20, sớm hơn ngày Create Purchase Order Item là 2018-08-21.",2026-12-31
+D091,R7b,4508056772_00250,đúng,đúng,,"Ngày Vendor creates invoice là 2018-09-03, sớm hơn ngày Create Purchase Order Item là 2018-09-20.",2026-12-31
+D092,R2a,4507011952_00030,đúng,đúng,,Remove Payment Block lúc 2018-03-08 15:30:00 xảy ra trước Record Goods Receipt đầu tiên lúc 2018-03-09 16:30:00.,2026-12-31
+D093,R7b,4507003299_00140,đúng,đúng,,"Ngày Vendor creates invoice là 2018-06-30, sớm hơn ngày Create Purchase Order Item là 2018-07-10.",2026-12-31
+D094,R3,4507022686_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-05-03 11:56:00; Change Price xảy ra sau đó lúc 2018-05-04 06:09:00.,2026-12-31
+D095,R3,4507001246_00010,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-02-13 14:19:00; Change Price xảy ra sau đó lúc 2018-02-21 14:54:00.,2026-12-31
+D096,R7b,4507011394_00020,đúng,đúng,,"Ngày Vendor creates invoice là 2018-03-25, sớm hơn ngày Create Purchase Order Item là 2018-03-26.",2026-12-31
+D097,R1,4507009149_00030,báo nhầm do dữ liệu,báo nhầm do dữ liệu,,"Dòng chỉ có các lần hủy: Cancel Goods Receipt 27/02/2018, Cancel Invoice Receipt 28/02/2018, có debit memo; không có lần ghi nhận hàng hay hóa đơn nào.",2026-12-31
+D098,R1,4507040501_00020,đúng,đúng,,Có Clear Invoice loại thanh_toan trước khi có lần Record Goods Receipt còn hiệu lực.,2026-12-31
+D099,R3,4508065134_00020,đúng,đúng,,Record Invoice Receipt đầu tiên lúc 2018-11-22 13:29:00; Change Price xảy ra sau đó lúc 2018-11-27 13:04:00.,2026-12-31
+D100,R1,4508047524_00030,báo nhầm do dữ liệu,không xác định,co,"Nhận hàng 24/08/2018 đã bị hủy 25/10, trước Clear Invoice đầu tiên 07/12, nên lúc clear không còn nhận hàng hiệu lực. Nhưng hóa đơn cũng đã bị hủy 08/10 và có debit memo, nên không rõ là trả tiền hay bù trừ.",2026-12-31
