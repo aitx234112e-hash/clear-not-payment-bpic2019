@@ -1,6 +1,6 @@
 """Traceability table: every number added after peer review, with the result file, row and column it comes from.
 
-Run from the repository root after steps 20-22: python src/number_trace.py
+Run from the repository root after steps 20-22 and src/reread_summary.py: python src/number_trace.py
 Each value is read again from the result file, rounded as in the paper and compared with the number as printed.
 Writes docs/number_trace.csv and stops with an error if any number does not match.
 """
@@ -149,6 +149,15 @@ for m, t in [("deleted_censored", "deleted items censored at deletion"), ("delet
     add("Letter R1C4, R2C7", f"R3, {t}, with invoice status, HR", "1.08", COX, {"model": m + IS, "signal": "R3"}, "HR")
 add("Letter R2C5", "R3, items without cancellations, HR", "1.47", COX, {"model": "no_cancellations", "signal": "R3"}, "HR")
 add("Letter R2C5", "R3, items without cancellations, with invoice status, HR", "1.11", COX, {"model": "no_cancellations" + IS, "signal": "R3"}, "HR")
+
+# re-reading of the 100 flagged cases (reread_summary.csv is computed from doc_lai_100_case.csv by src/reread_summary.py)
+RR, PR = "07_rule_validation/reread_summary.csv", "Paper §4.2; letter R2C2; README"
+add(PR, "re-reading, cases with the same class (of 100)", "94", RR, {"rule": "all"}, "same_class", None)
+add(PR, "re-reading, cases read again", "100", RR, {"rule": "all"}, "cases", None)
+for r, ps in [("R1", "6 12 2"), ("R2a", "18 2 0")]:
+    for p, c in zip(ps.split(), ["true_signal", "false_alarm", "undetermined"]):
+        add(PR, f"re-reading, {r}, {c.replace('_', ' ')}", p, RR, {"rule": r}, c, None)
+add("Paper §4.2", "re-reading, R1, highest share of items (%)", "0.16", RR, {"rule": "R1"}, "max_share_of_items_pct")
 
 Path("docs").mkdir(exist_ok=True)
 with open("docs/number_trace.csv", "w", newline="", encoding="utf-8-sig") as f:

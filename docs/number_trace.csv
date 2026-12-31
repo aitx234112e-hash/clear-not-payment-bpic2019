@@ -217,3 +217,12 @@ Letter R1C4,"R3, covariates known at creation only, with invoice status, upper l
 "Letter R1C4, R2C7","R3, deletion as competing event, with invoice status, HR",1.08,results/21_clustered_cox/cox_clustered.csv,156,model = deleted_subdistribution + invoice status; signal = R3,HR,1.08483861066665,yes
 Letter R2C5,"R3, items without cancellations, HR",1.47,results/21_clustered_cox/cox_clustered.csv,123,model = no_cancellations; signal = R3,HR,1.47495178855125,yes
 Letter R2C5,"R3, items without cancellations, with invoice status, HR",1.11,results/21_clustered_cox/cox_clustered.csv,127,model = no_cancellations + invoice status; signal = R3,HR,1.10955975569784,yes
+Paper §4.2; letter R2C2; README,"re-reading, cases with the same class (of 100)",94,results/07_rule_validation/reread_summary.csv,7,rule = all,same_class,94,yes
+Paper §4.2; letter R2C2; README,"re-reading, cases read again",100,results/07_rule_validation/reread_summary.csv,7,rule = all,cases,100,yes
+Paper §4.2; letter R2C2; README,"re-reading, R1, true signal",6,results/07_rule_validation/reread_summary.csv,2,rule = R1,true_signal,6.0,yes
+Paper §4.2; letter R2C2; README,"re-reading, R1, false alarm",12,results/07_rule_validation/reread_summary.csv,2,rule = R1,false_alarm,12.0,yes
+Paper §4.2; letter R2C2; README,"re-reading, R1, undetermined",2,results/07_rule_validation/reread_summary.csv,2,rule = R1,undetermined,2.0,yes
+Paper §4.2; letter R2C2; README,"re-reading, R2a, true signal",18,results/07_rule_validation/reread_summary.csv,3,rule = R2a,true_signal,18.0,yes
+Paper §4.2; letter R2C2; README,"re-reading, R2a, false alarm",2,results/07_rule_validation/reread_summary.csv,3,rule = R2a,false_alarm,2.0,yes
+Paper §4.2; letter R2C2; README,"re-reading, R2a, undetermined",0,results/07_rule_validation/reread_summary.csv,3,rule = R2a,undetermined,0.0,yes
+Paper §4.2,"re-reading, R1, highest share of items (%)",0.16,results/07_rule_validation/reread_summary.csv,2,rule = R1,max_share_of_items_pct,0.1609431706621656,yes
