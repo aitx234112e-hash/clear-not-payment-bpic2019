@@ -152,12 +152,13 @@ add("Letter R2C5", "R3, items without cancellations, with invoice status, HR", "
 
 # re-reading of the 100 flagged cases (reread_summary.csv is computed from doc_lai_100_case.csv by src/reread_summary.py)
 RR, PR = "07_rule_validation/reread_summary.csv", "Paper §4.2; letter R2C2; README"
-add(PR, "re-reading, cases with the same class (of 100)", "94", RR, {"rule": "all"}, "same_class", None)
+add(PR, "re-reading, cases with the same class as entered (of 100)", "94", RR, {"rule": "all"}, "same_class_as_entered", None)
+add(PR, "re-reading, cases with the same final class (of 100)", "98", RR, {"rule": "all"}, "same_class_final", None)
 add(PR, "re-reading, cases read again", "100", RR, {"rule": "all"}, "cases", None)
-for r, ps in [("R1", "6 12 2"), ("R2a", "18 2 0")]:
+for r, ps in [("R1", "4 16 0"), ("R2a", "18 2 0")]:
     for p, c in zip(ps.split(), ["true_signal", "false_alarm", "undetermined"]):
-        add(PR, f"re-reading, {r}, {c.replace('_', ' ')}", p, RR, {"rule": r}, c, None)
-add("Paper §4.2", "re-reading, R1, highest share of items (%)", "0.16", RR, {"rule": "R1"}, "max_share_of_items_pct")
+        add(PR, f"re-reading, final, {r}, {c.replace('_', ' ')}", p, RR, {"rule": r}, c, None)
+add("Paper §4.2", "re-reading, final, R1, highest share of items (%)", "0.13", RR, {"rule": "R1"}, "max_share_of_items_pct")
 
 Path("docs").mkdir(exist_ok=True)
 with open("docs/number_trace.csv", "w", newline="", encoding="utf-8-sig") as f:
