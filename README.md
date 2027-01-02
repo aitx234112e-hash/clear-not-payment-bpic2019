@@ -1,5 +1,7 @@
 # When a Clear Is Not a Payment
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25890647.svg)](https://doi.org/10.5281/zenodo.25890647)
+
 The analyses cover the three research questions of the paper: conformance with a normative model (RQ1), rule validation by manual trace review (RQ2) and payment time (RQ3). Folder names are in English; script names, code comments and printed output are in Vietnamese, and the table below explains what each script does.
 
 ## Repository layout
@@ -79,6 +81,12 @@ Each `results/` folder contains the summary file (`tom_tat_*.txt`), small tables
 
 The code is released under the MIT License (see `LICENSE`). The event log is not part of this repository and keeps its own licence.
 
-## Citation
+## How to cite
 
-Please cite the paper and the dataset: van Dongen, B.F.: BPI Challenge 2019. 4TU.ResearchData (2019). https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1
+Please cite the paper, this archive and the dataset:
+
+- Paper: Tran, X.-A., Nguyen, T., Nguyen, P.: When a Clear Is Not a Payment: A Mixed-Methods Analysis of Control Deviations and Payment Time in an SAP Purchase-to-Pay Event Log. TAIMMA 2027.
+- Code and results, version used in the paper: Tran, X.-A., Nguyen, T., Nguyen, P.: When a Clear Is Not a Payment: code and results, v1.1-camera-ready. Zenodo (2027). https://doi.org/10.5281/zenodo.25890648
+- Dataset: van Dongen, B.F.: BPI Challenge 2019. 4TU.ResearchData (2019). https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1
+
+The badge at the top links to all versions of the archive.
